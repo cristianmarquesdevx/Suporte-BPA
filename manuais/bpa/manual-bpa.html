@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Manual de Instalação e Atualização — BPAMAG0501 (BPA Magnético) | SEMUSA</title>
+  <meta name="author" content="Secretaria Municipal de Saúde de Porto Velho — SEMUSA">
+  <meta name="description" content="Manual técnico de instalação limpa e atualização do BPA Magnético (BPAMAG0501.exe) para unidades de saúde SEMUSA.">
+  <meta name="keywords" content="SEMUSA, BPA Magnético, BPAMAG0501, instalação, atualização, Firebird, DATASUS, Porto Velho">
+  <link rel="stylesheet" href="../../template/manual.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       PÁGINA 1 — CAPA
+       ===================================================================== -->
+  <article class="page page--cover" data-page="1" aria-labelledby="titulo-manual">
+    <div class="cover">
+      <div class="cover__band" aria-hidden="true">
+        <span class="cover__band-blue"></span>
+        <span class="cover__band-green"></span>
+      </div>
+
+      <div class="cover__inner">
+        <header class="cover__top">
+          <img class="cover__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+          <div class="cover__org">
+            <span class="cover__org-name">Prefeitura de Porto Velho</span>
+            <span class="cover__org-dept">Secretaria Municipal de Saúde</span>
+            <span class="badge badge--green">SEMUSA</span>
+          </div>
+        </header>
+
+        <div class="cover__hero">
+          <p class="cover__kicker">Manual técnico • BPA Magnético</p>
+          <h1 class="cover__title" id="titulo-manual">
+            Manual de Instalação<br>
+            <span class="cover__title-accent">e Atualização</span>
+          </h1>
+          <p class="cover__subtitle">
+            BPAMAG0501.exe — Boletim de Produção Ambulatorial<br>
+            Versão do documento 1.0 — Emissão 08/12/2026
+          </p>
+          <div class="cover__rule" aria-hidden="true"></div>
+          <p class="cover__summary">
+            Este manual descreve os procedimentos de instalação limpa e atualização
+            do BPA Magnético (Boletim de Produção Ambulatorial), incluindo
+            pré-requisitos, backup, validação pós-instalação, reversão e
+            solução de problemas. Obrigatório para técnicos de TI e operadores
+            autorizados da rede municipal de saúde.
+          </p>
+          <p class="cover__notice">
+            <strong>Classificação:</strong> Uso interno — SEMUSA<br>
+            <strong>Arquivo instalador:</strong> BPAMAG0501.exe (7,8 MB, SHA-256: 56681AA73A69FE5AE7A8610198053EF36D11A63C62C51140D189E6749F593113)
+          </p>
+        </div>
+
+        <dl class="cover__meta">
+          <div class="cover__meta-item">
+            <dt>Código</dt>
+            <dd>MAN-BPAMAG0501-001</dd>
+          </div>
+          <div class="cover__meta-item">
+            <dt>Versão</dt>
+            <dd>1.0</dd>
+          </div>
+          <div class="cover__meta-item">
+            <dt>Emissão</dt>
+            <dd>08/12/2026</dd>
+          </div>
+          <div class="cover__meta-item">
+            <dt>Páginas</dt>
+            <dd>12</dd>
+          </div>
+        </dl>
+
+        <footer class="cover__footer">
+          <span>Secretaria Municipal de Saúde • Prefeitura de Porto Velho</span>
+          <span class="cover__page">Página 1 de 12</span>
+        </footer>
+      </div>
+    </div>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 2 — FICHA TÉCNICA E SUMÁRIO
+       ===================================================================== -->
+  <article class="page" data-page="2" aria-labelledby="titulo-ficha">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Ficha técnica e sumário</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="page-title" id="titulo-ficha">Ficha técnica</h2>
+      <p class="lead">
+        Identificação e controle do documento. Substitua os campos ao produzir
+        novas revisões.
+      </p>
+
+      <table class="table table--meta">
+        <caption>Dados de controle e identificação do documento</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Documento</th>
+            <td>Manual de Instalação e Atualização — BPAMAG0501 (BPA Magnético)</td>
+          </tr>
+          <tr>
+            <th scope="row">Código</th>
+            <td>MAN-BPAMAG0501-001</td>
+          </tr>
+          <tr>
+            <th scope="row">Versão do manual</th>
+            <td>1.0</td>
+          </tr>
+          <tr>
+            <th scope="row">Emissão</th>
+            <td>08/12/2026</td>
+          </tr>
+          <tr>
+            <th scope="row">Órgão responsável</th>
+            <td>Secretaria Municipal de Saúde de Porto Velho — SEMUSA</td>
+          </tr>
+          <tr>
+            <th scope="row">Unidade técnica</th>
+            <td>Coordenação de Tecnologia da Informação — SEMUSA</td>
+          </tr>
+          <tr>
+            <th scope="row">Público-alvo</th>
+            <td>Técnicos de TI, analistas de suporte, operadores autorizados BPA</td>
+          </tr>
+          <tr>
+            <th scope="row">Classificação</th>
+            <td>Uso interno</td>
+          </tr>
+          <tr>
+            <th scope="row">Arquivo instalador</th>
+            <td>BPAMAG0501.exe (7.785.512 bytes / 7,8 MB)</td>
+          </tr>
+          <tr>
+            <th scope="row">SHA-256</th>
+            <td>56681AA73A69FE5AE7A8610198053EF36D11A63C62C51140D189E6749F593113</td>
+          </tr>
+          <tr>
+            <th scope="row">Tipo empacotamento</th>
+            <td>Inno Setup (não assinado digitalmente)</td>
+          </tr>
+          <tr>
+            <th scope="row">Fonte oficial</th>
+            <td><a href="https://sia.datasus.gov.br" target="_blank" rel="noopener">sia.datasus.gov.br</a> → aba BPA</td>
+          </tr>
+          <tr>
+            <th scope="row">Contato</th>
+            <td>gecav.semusa@portovelho.ro.gov.br</td>
+          </tr>
+          <tr>
+            <th scope="row">Elaboração</th>
+            <td>Equipe técnica SEMUSA</td>
+          </tr>
+          <tr>
+            <th scope="row">Revisão e aprovação</th>
+            <td>A definir</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="page-title" id="titulo-sumario">Sumário</h2>
+      <nav aria-label="Sumário do documento">
+        <ol class="toc">
+          <li>
+            <a href="#sec-1">
+              <span class="toc__title">1. Sobre este manual</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">3</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-2">
+              <span class="toc__title">2. Identificação do arquivo</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">3</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-3">
+              <span class="toc__title">3. Antes de começar</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">4</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-4">
+              <span class="toc__title">4. Segurança e backup</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">5</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-5">
+              <span class="toc__title">5. Instalação limpa</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">6</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-6">
+              <span class="toc__title">6. Atualização preservando dados</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">7</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-7">
+              <span class="toc__title">7. Validação pós-instalação</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">8</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-8">
+              <span class="toc__title">8. Como reverter (rollback)</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">9</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-9">
+              <span class="toc__title">9. Solução de problemas</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">10</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-10">
+              <span class="toc__title">10. Checklist final</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">11</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-11">
+              <span class="toc__title">11. Suporte</span>
+              <span class="toc__dots" aria-hidden="true"></span>
+              <span class="toc__page">12</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <aside class="callout callout--info" role="note" aria-label="Nota sobre o modelo">
+        <span class="callout__icon" aria-hidden="true">i</span>
+        <div class="callout__body">
+          <span class="callout__label">Nota</span>
+          <p>
+            Este manual baseia-se em fontes oficiais do DATASUS (Portal SIA,
+            FTP, Wiki, POP HC-UFTM) e na análise estática do binário. O
+            instalador <strong>não possui assinatura digital</strong>; sempre
+            confira o SHA-256 antes de executar.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 2 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 3 — SEÇÕES 1 E 2
+       ===================================================================== -->
+  <article class="page" data-page="3" aria-labelledby="sec-1">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Seções 1 e 2</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-1">
+        <span class="section-title__number">1</span>
+        Sobre este manual
+      </h2>
+      <p>
+        Este documento descreve o procedimento de instalação limpa e atualização
+        do <strong>BPA Magnético</strong> (Boletim de Produção Ambulatorial),
+        versão distribuída como <code>BPAMAG0501.exe</strong>. O instalador é
+        do tipo <strong>Inno Setup</strong>, funciona tanto para instalação nova
+        quanto para atualização de versão existente, e <strong>não possui
+        assinatura digital</strong> — verifique a origem e o hash SHA-256 antes
+        de executar.
+      </p>
+      <p>
+        Público-alvo: técnicos de TI das unidades de saúde, analistas de
+        suporte SEMUSA e operadores autorizados com acesso administrativo ao
+        Windows.
+      </p>
+      <p>
+        <strong>Fonte oficial:</strong> Portal SIA/DATASUS —
+        <a href="https://sia.datasus.gov.br" target="_blank" rel="noopener">sia.datasus.gov.br</a>
+        (aba BPA). O instalador neste repositório é cópia do arquivo oficial
+        para uso interno da SEMUSA.
+      </p>
+
+      <h2 class="section-title" id="sec-2">
+        <span class="section-title__number">2</span>
+        Identificação do arquivo
+      </h2>
+
+      <table class="table table--meta">
+        <caption>Identificação do instalador BPAMAG0501.exe</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Nome do arquivo</th>
+            <td><code>BPAMAG0501.exe</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Tamanho</th>
+            <td>7.785.512 bytes (~7,8 MB)</td>
+          </tr>
+          <tr>
+            <th scope="row">SHA-256</th>
+            <td class="mono">56681AA73A69FE5AE7A8610198053EF36D11A63C62C51140D189E6749F593113</td>
+          </tr>
+          <tr>
+            <th scope="row">Tipo</th>
+            <td>Instalador Inno Setup (autoextraível)</td>
+          </tr>
+          <tr>
+            <th scope="row">Assinatura digital</th>
+            <td><strong>Não assinado</strong> — conferir hash antes de executar</td>
+          </tr>
+          <tr>
+            <th scope="row">Versão do recurso</th>
+            <td>"BPA Magnético Setup" (descrição do arquivo)</td>
+          </tr>
+          <tr>
+            <th scope="row">Origem oficial</th>
+            <td><code>sia.datasus.gov.br</code> → aba BPA → download</td>
+          </tr>
+          <tr>
+            <th scope="row">Dependência crítica</th>
+            <td><strong>Firebird</strong> (banco de dados) instalado e serviço ativo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <aside class="callout callout--warning" role="note" aria-label="Aviso importante">
+        <span class="callout__icon" aria-hidden="true">!</span>
+        <div class="callout__body">
+          <span class="callout__label">Aviso — Binário não assinado</span>
+          <p>
+            O arquivo <code>BPAMAG0501.exe</code> <strong>não possui assinatura
+            digital válida</strong>. Antes de executar:
+          </p>
+          <ol>
+            <li>Confira o <strong>SHA-256</strong> acima com o hash do arquivo recebido.</li>
+            <li>Confirme a origem (portal oficial <code>sia.datasus.gov.br</code> ou repositório interno SEMUSA).</li>
+            <li>Execute em estação de teste antes de aplicar em produção.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 3 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 4 — SEÇÕES 3 E 4
+       ===================================================================== -->
+  <article class="page" data-page="4" aria-labelledby="sec-3">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Seções 3 e 4</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-3">
+        <span class="section-title__number">3</span>
+        Antes de começar
+      </h2>
+
+      <h3 class="subsection-title" id="sec-3-1">3.1 Pré-requisitos obrigatórios</h3>
+      <ol class="steps">
+        <li>
+          <span class="step-title">Sistema operacional</span>
+          <p>Windows 10 ou 11 (64 bits), preferencialmente com atualizações de segurança aplicadas.</p>
+        </li>
+        <li>
+          <span class="step-title">Privilégios administrativos</span>
+          <p>Conta de usuário com <strong>direitos de administrador local</strong> (necessário para instalar serviço, gravar em <code>Program Files</code> e registrar DLLs).</p>
+        </li>
+        <li>
+          <span class="step-title">Firebird instalado e rodando</span>
+          <p>Serviço "Firebird Guardian" ou "Firebird Server" ativo (<code>services.msc</code>). Porta <strong>3050/TCP</strong> liberada no firewall local (ou exceção para <code>fbserver.exe</code> / <code>fbguard.exe</code>). Cliente <code>fbclient.dll</code> (e <code>gds32.dll</code> se legado) acessível no <code>PATH</code> do sistema ou na pasta do BPA.</p>
+        </li>
+        <li>
+          <span class="step-title">Espaço em disco</span>
+          <p>Mínimo <strong>2 GB livres</strong> na unidade de destino (instalador + tabelas + banco de dados).</p>
+        </li>
+        <li>
+          <span class="step-title">Rede</span>
+          <p>Acesso à intranet municipal para validação de tabelas e sincronização, se aplicável.</p>
+        </li>
+        <li>
+          <span class="step-title">Janela de manutenção</span>
+          <p>Agende fora do horário de pico de atendimento (recomendado: final de expediente ou fim de semana).</p>
+        </li>
+      </ol>
+
+      <h3 class="subsection-title" id="sec-3-2">3.2 Itens recomendados</h3>
+      <ul class="checklist" aria-label="Itens recomendados">
+        <li><span class="check-box" aria-hidden="true"></span><span>Ponto de restauração do Windows criado (<code>SystemPropertiesProtection.exe</code>).</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Backup da pasta de instalação atual do BPA (ex.: <code>C:\DATASUS\BPA</code> ou <code>C:\BPA</code>).</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Backup do banco de dados Firebird (<code>.fdb</code>) via <code>gbak</code>.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Cópia do <code>BPA_LEIAME.txt</code> ou notas de versão, se disponível no portal.</span></li>
+      </ul>
+
+      <h2 class="section-title" id="sec-4">
+        <span class="section-title__number">4</span>
+        Segurança e backup
+      </h2>
+
+      <aside class="callout callout--danger" role="note" aria-label="Atenção — Backup do banco de dados">
+        <span class="callout__icon" aria-hidden="true">!</span>
+        <div class="callout__body">
+          <span class="callout__label">Atenção — Backup do banco de dados</span>
+          <p>
+            <strong>Nunca atualize o BPA sem antes fazer backup do banco Firebird
+            (<code>.fdb</code>)</strong>. Use <code>gbak</code> (instalado com o Firebird):
+          </p>
+          <pre class="mono"><code>gbak -b -v -user SYSDBA -password masterkey localhost/3050:C:\DATASUS\BPA\DADOS\BPA.FDB C:\Backup\BPA_antes_atualizacao_$(date +%Y%m%d).gbk</code></pre>
+          <p>Guarde o <code>.gbk</code> em local seguro e teste a restauração em ambiente isolado.</p>
+        </div>
+      </aside>
+
+      <aside class="callout callout--tip" role="note" aria-label="Dica — Ponto de restauração do Windows">
+        <span class="callout__icon" aria-hidden="true">✓</span>
+        <div class="callout__body">
+          <span class="callout__label">Dica — Ponto de restauração</span>
+          <p>
+            Crie um ponto de restauração antes de iniciar:
+            <code>SystemPropertiesProtection.exe</code> → Criar → "Pré-atualização BPA".
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 4 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 5 — SEÇÃO 5 (INSTALAÇÃO LIMPA)
+       ===================================================================== -->
+  <article class="page" data-page="5" aria-labelledby="sec-5">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Seção 5 — Instalação limpa</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-5">
+        <span class="section-title__number">5</span>
+        Instalação limpa (estação sem BPA prévio)
+      </h2>
+      <p class="lead">
+        <strong>Contexto:</strong> Estação de trabalho que nunca teve o BPA
+        instalado, ou onde a pasta anterior foi removida completamente.
+      </p>
+
+      <ol class="steps steps--roomy">
+        <li>
+          <span class="step-title">Prepare o Firebird</span>
+          <p>Se ainda não houver Firebird na máquina, instale-o <strong>antes</strong> do BPA (ver manual do Firebird). Confirme que o serviço está <strong>Iniciado</strong> e o tipo de inicialização é <strong>Automático</strong>.</p>
+        </li>
+        <li>
+          <span class="step-title">Obtenha o instalador</span>
+          <p>Copie <code>BPAMAG0501.exe</code> para uma pasta local (ex.: <code>C:\Instaladores\BPA\</code>). <strong>Não execute de compartilhamento de rede</strong>.</p>
+        </li>
+        <li>
+          <span class="step-title">Execute como administrador</span>
+          <p>Clique com o botão direito em <code>BPAMAG0501.exe</code> → <strong>Executar como administrador</strong>.</p>
+        </li>
+        <li>
+          <span class="step-title">Assistente de instalação</span>
+          <p>
+            <strong>Tela de boas-vindas</strong> → <strong>Avançar</strong>.<br>
+            <strong>Licença</strong> → <strong>Aceito os termos</strong> → <strong>Avançar</strong>.<br>
+            <strong>Diretório de destino:</strong> aceite o padrão sugerido (ex.: <code>C:\DATASUS\BPA</code> ou <code>C:\BPA</code>). <strong>Anote este caminho</strong> — será necessário para configurar o acesso ao banco.<br>
+            <strong>Componentes:</strong> mantenha todos marcados (programa + tabelas + utilitários).<br>
+            <strong>Instalar</strong> → aguarde a conclusão (descompactação, registro de DLLs, criação de atalhos).
+          </p>
+        </li>
+        <li>
+          <span class="step-title">Configuração inicial do BPA</span>
+          <p>
+            Abra o BPA (atalho na Área de Trabalho ou Menu Iniciar).<br>
+            Na primeira execução, o sistema solicitará o <strong>caminho do banco de dados</strong> (ex.: <code>localhost/3050:C:\DATASUS\BPA\DADOS\BPA.FDB</code>).<br>
+            Informe usuário <code>SYSDBA</code> e senha do Firebird (padrão <code>masterkey</code>, <strong>altere em produção</strong>).<br>
+            Se for a primeira instalação na unidade, o BPA criará o banco vazio e solicitará importação das tabelas.
+          </p>
+        </li>
+        <li>
+          <span class="step-title">Importação das tabelas SIA (BDSIA)</span>
+          <p>
+            Baixe o kit de tabelas atual (<code>BDSIA202611a.exe</code> ou versão mais recente do portal).<br>
+            No BPA, menu <strong>Tabelas → Importar tabelas SIA</strong> → aponte para o executável do BDSIA extraído.<br>
+            Aguarde a importação de todas as tabelas (procedimentos, CID, CEP, faixa de APAC/RAAS, etc.).
+          </p>
+        </li>
+        <li>
+          <span class="step-title">Cadastro da unidade e gestor</span>
+          <p>
+            Menu <strong>Cadastros → Unidade de Saúde</strong> → preencha CNES, nome, endereço, competência inicial.<br>
+            Menu <strong>Cadastros → Gestor</strong> → informe dados do responsável técnico.
+          </p>
+        </li>
+        <li>
+          <span class="step-title">Teste de funcionamento</span>
+          <p>
+            Lance um atendimento de teste (paciente fictício, procedimento simples).<br>
+            Gere um relatório de produção (BPA) e confira se não há erros de conexão ou tabela ausente.
+          </p>
+        </li>
+      </ol>
+
+      <aside class="callout callout--tip" role="note" aria-label="Dica">
+        <span class="callout__icon" aria-hidden="true">✓</span>
+        <div class="callout__body">
+          <span class="callout__label">Dica</span>
+          <p>
+            Mantenha a pasta de extração do BDSIA até confirmar que a importação
+            foi bem-sucedida e a competência foi processada no SIA.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 5 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 6 — SEÇÃO 6 (ATUALIZAÇÃO)
+       ===================================================================== -->
+  <article class="page" data-page="6" aria-labelledby="sec-6">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Seção 6 — Atualização preservando dados</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-6">
+        <span class="section-title__number">6</span>
+        Atualização de uma instalação existente (preservando dados)
+      </h2>
+      <p class="lead">
+        <strong>Contexto:</strong> Estação que já possui BPA funcional, com banco
+        de dados e dados de produção. O instalador Inno Setup <strong>atualiza
+        os arquivos do programa</strong> mas <strong>não apaga nem sobrescreve
+        o banco de dados (<code>.fdb</code>)</strong> nem as tabelas importadas.
+      </p>
+
+      <ol class="steps steps--roomy">
+        <li>
+          <span class="step-title">Faça backup completo (obrigatório)</span>
+          <p>
+            Banco Firebird: <code>gbak -b ...</code> (ver seção <a href="#sec-4">Segurança e backup</a>).<br>
+            Pasta de instalação: copie <code>C:\DATASUS\BPA</code> (ou pasta equivalente) para <code>C:\Backup\BPA_antes_$(date +%Y%m%d)</code>.
+          </p>
+        </li>
+        <li>
+          <span class="step-title">Feche o BPA e aplicações relacionadas</span>
+          <p>Encerre o BPA Magnético, o gerenciador de banco (se aberto) e qualquer outro programa que possa travar arquivos na pasta de instalação.</p>
+        </li>
+        <li>
+          <span class="step-title">Pare o serviço do Firebird (recomendado)</span>
+          <p><code>net stop "Firebird Guardian"</code> e <code>net stop "Firebird Server"</code> — evita travas durante a substituição de DLLs cliente (<code>fbclient.dll</code>, <code>gds32.dll</code>).</p>
+        </li>
+        <li>
+          <span class="step-title">Execute o instalador como administrador</span>
+          <p>
+            <code>BPAMAG0501.exe</code> → <strong>Executar como administrador</strong>.<br>
+            O Inno Setup detectará a instalação anterior e perguntará se deseja <strong>atualizar</strong>. Confirme.<br>
+            Mantenha o <strong>mesmo diretório de destino</strong> da instalação original.<br>
+            Não marque "Remover dados do usuário" ou opções semelhantes, se apresentadas.
+          </p>
+        </li>
+        <li>
+          <span class="step-title">Reinicie o serviço do Firebird</span>
+          <p><code>net start "Firebird Guardian"</code> (o Guardian inicia o Server automaticamente).</p>
+        </li>
+        <li>
+          <span class="step-title">Abra o BPA e valide</span>
+          <p>O programa deve abrir direto no banco existente (não pedir configuração de conexão). Verifique se a <strong>versão exibida no rodapé/sobre</strong> corresponde à nova (ex.: 05.01 ou conforme tela inicial).</p>
+        </li>
+        <li>
+          <span class="step-title">Atualize as tabelas SIA (BDSIA) — sempre após atualizar o programa</span>
+          <p>
+            Baixe o <code>BDSIA</code> mais recente (versão obrigatória vigente).<br>
+            No BPA: <strong>Tabelas → Importar tabelas SIA</strong> → selecione o executável do BDSIA.<br>
+            Confirme a substituição das tabelas antigas.<br>
+            <strong>Importante:</strong> a importação <strong>não apaga dados de produção</strong> (atendimentos, pacientes), apenas atualiza as tabelas de domínio (procedimentos, CID, CEP, faixas, etc.).
+          </p>
+        </li>
+        <li>
+          <span class="step-title">Validação pós-atualização</span>
+          <p>Ver seção <a href="#sec-7">Validação pós-instalação</a>.</p>
+        </li>
+      </ol>
+
+      <aside class="callout callout--warning" role="note" aria-label="Aviso importante">
+        <span class="callout__icon" aria-hidden="true">!</span>
+        <div class="callout__body">
+          <span class="callout__label">Aviso importante</span>
+          <p>
+            Se a atualização falhar, <strong>não tente contornar mensagens de
+            erro</strong>. Siga o procedimento de reversão (rollback) na
+            seção <a href="#sec-8">Como reverter</a> e acione o suporte SEMUSA.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 6 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 7 — SEÇÃO 7 (VALIDAÇÃO)
+       ===================================================================== -->
+  <article class="page" data-page="7" aria-labelledby="sec-7">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Seção 7 — Validação pós-instalação</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-7">
+        <span class="section-title__number">7</span>
+        Validação pós-instalação
+      </h2>
+      <p>
+        Execute todas as verificações abaixo após instalação limpa ou atualização.
+        Registre as evidências no chamado de suporte ou planilha de controle da unidade.
+      </p>
+
+      <table class="table">
+        <caption>Pontos de validação obrigatórios</caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Verificação</th>
+            <th scope="col">Como confirmar</th>
+            <th scope="col">Evidência sugerida</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Versão do programa</td>
+            <td>Menu Ajuda → Sobre / rodapé da tela principal</td>
+            <td>Captura de tela com versão</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Conexão com Firebird</td>
+            <td>Abrir BPA → logar → acessar qualquer cadastro</td>
+            <td>Sem erro "Unable to complete network request"</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Tabelas SIA importadas</td>
+            <td>Menu Tabelas → Procedimentos → contar registros</td>
+            <td>Número compatível com versão do BDSIA</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Lançamento de teste</td>
+            <td>Inserir atendimento fictício → gravar → consultar</td>
+            <td>Registro aparece na grade</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Geração de BPA</td>
+            <td>Menu Relatórios → Produção Ambulatorial → gerar</td>
+            <td>Arquivo <code>.txt</code> válido (sem erros de layout)</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Serviço Firebird ativo</td>
+            <td><code>services.msc</code> → Firebird Guardian = Em execução</td>
+            <td>Captura do services.msc</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Porta 3050 ouvindo</td>
+            <td><code>netstat -an | findstr 3050</code></td>
+            <td><code>TCP 0.0.0.0:3050 LISTENING</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <aside class="callout callout--tip" role="note" aria-label="Dica">
+        <span class="callout__icon" aria-hidden="true">✓</span>
+        <div class="callout__body">
+          <span class="callout__label">Dica</span>
+          <p>
+            Registre todas as evidências no chamado de suporte ou planilha de controle da unidade.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 7 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 8 — SEÇÃO 8 (ROLLBACK)
+       ===================================================================== -->
+  <article class="page" data-page="8" aria-labelledby="sec-8">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Seção 8 — Como reverter (rollback)</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-8">
+        <span class="section-title__number">8</span>
+        Como reverter (rollback)
+      </h2>
+      <p>
+        Se a atualização causar falha irrecuperável (erro ao abrir, banco
+        corrompido, tabelas incompatíveis):
+      </p>
+
+      <ol class="steps steps--roomy">
+        <li>
+          <span class="step-title">Pare o Firebird</span>
+          <p><code>net stop "Firebird Guardian"</code> / <code>net stop "Firebird Server"</code>.</p>
+        </li>
+        <li>
+          <span class="step-title">Restaure a pasta do programa</span>
+          <p>Renomeie a pasta atual (ex.: <code>C:\DATASUS\BPA</code> → <code>C:\DATASUS\BPA_falhou</code>) e copie o backup da pasta anterior para o local original.</p>
+        </li>
+        <li>
+          <span class="step-title">Restaure o banco de dados (se foi alterado ou corrompido)</span>
+          <pre class="mono"><code>gbak -c -v -user SYSDBA -password masterkey C:\Backup\BPA_antes_atualizacao_YYYYMMDD.gbk localhost/3050:C:\DATASUS\BPA\DADOS\BPA.FDB</code></pre>
+          <p class="small"><strong>ATENÇÃO:</strong> O restore <strong>sobrescreve</strong> o banco atual. Só faça se tiver certeza de que o backup está íntegro.</p>
+        </li>
+        <li>
+          <span class="step-title">Reinicie o Firebird e teste</span>
+          <p><code>net start "Firebird Guardian"</code> e teste a abertura do BPA.</p>
+        </li>
+        <li>
+          <span class="step-title">Se persistir, acione o suporte SEMUSA</span>
+          <p>Envie log de erro, hash do instalador usado e print da tela de erro.</p>
+        </li>
+      </ol>
+
+      <aside class="callout callout--danger" role="note" aria-label="Atenção">
+        <span class="callout__icon" aria-hidden="true">!</span>
+        <div class="callout__body">
+          <span class="callout__label">Atenção</span>
+          <p>
+            Rollback de base <strong>APAGA dados digitados após o backup</strong>.
+            Só execute se houver backup válido. Registre o que será perdido.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 8 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 9 — SEÇÃO 9 (SOLUÇÃO DE PROBLEMAS)
+       ===================================================================== -->
+  <article class="page" data-page="9" aria-labelledby="sec-9">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Seção 9 — Solução de problemas</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-9">
+        <span class="section-title__number">9</span>
+        Solução de problemas
+      </h2>
+
+      <table class="table">
+        <caption>Tabela sintoma / causa provável / ação recomendada</caption>
+        <thead>
+          <tr>
+            <th scope="col">Sintoma</th>
+            <th scope="col">Causa provável</th>
+            <th scope="col">Ação recomendada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"Unable to complete network request to host"</td>
+            <td>Firebird parado ou porta 3050 bloqueada</td>
+            <td>Iniciar serviço no <code>services.msc</code>; liberar porta no firewall</td>
+          </tr>
+          <tr>
+            <td>"Your user name and password are not defined"</td>
+            <td>Senha do SYSDBA incorreta ou não configurada no BPA</td>
+            <td>Verificar/atualizar senha no menu Configuração do BPA</td>
+          </tr>
+          <tr>
+            <td>Tabelas SIA vazias ou desatualizadas</td>
+            <td>BDSIA não importado após atualização</td>
+            <td>Executar <strong>Tabelas → Importar tabelas SIA</strong> com BDSIA vigente</td>
+          </tr>
+          <tr>
+            <td>Erro "File not found: fbclient.dll"</td>
+            <td>Cliente Firebird não no PATH ou versão 32/64 bits incompatível</td>
+            <td>Copiar <code>fbclient.dll</code> (e <code>gds32.dll</code>) para a pasta do BPA ou adicionar <code>$(Firebird)\bin</code> ao PATH do sistema</td>
+          </tr>
+          <tr>
+            <td>Instalador falha com "Access denied"</td>
+            <td>Sem privilégios de administrador</td>
+            <td>Executar como administrador (botão direito → Executar como administrador)</td>
+          </tr>
+          <tr>
+            <td>Após atualização, BPA abre mas dá erro ao gravar</td>
+            <td>Permissão de escrita na pasta de dados / banco</td>
+            <td>Verificar se usuário tem controle total em <code>C:\DATASUS\BPA\DADOS</code></td>
+          </tr>
+          <tr>
+            <td>Versão exibida não confere com instalador</td>
+            <td>Atalhos apontando para instalação antiga / pasta errada</td>
+            <td>Verificar propriedades do atalho; reinstalar no diretório correto</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 9 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 10 — SEÇÃO 10 (CHECKLIST FINAL)
+       ===================================================================== -->
+  <article class="page" data-page="10" aria-labelledby="sec-10">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Seção 10 — Checklist final</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-10">
+        <span class="section-title__number">10</span>
+        Checklist final
+      </h2>
+      <p>
+        Antes de liberar o uso, confira os itens abaixo. Marque cada caixa após
+        a validação e anexe as evidências ao chamado.
+      </p>
+
+      <ul class="checklist" aria-label="Checklist de verificação final">
+        <li><span class="check-box" aria-hidden="true"></span><span>Hash SHA-256 do <code>BPAMAG0501.exe</code> conferido com o informado neste manual.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Ponto de restauração do Windows criado.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Backup do banco Firebird (<code>.gbk</code>) realizado e validado.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Backup da pasta de instalação do BPA copiado para local seguro.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Firebird instalado, serviço ativo, porta 3050 acessível.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Instalador executado <strong>como administrador</strong>.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Diretório de destino <strong>idêntico</strong> ao da instalação anterior (em atualização).</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Serviço Firebird reiniciado após instalação/atualização.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>BPA abre, conecta ao banco e exibe versão correta.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span><strong>Tabelas SIA (BDSIA) importadas</strong> com versão obrigatória vigente.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Teste de lançamento e geração de BPA concluído sem erros.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Evidências (prints, logs) anexadas ao chamado/registro da unidade.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span>Responsável técnico assina/registra a conclusão.</span></li>
+      </ul>
+
+      <aside class="callout callout--info" role="note" aria-label="Nota sobre o checklist">
+        <span class="callout__icon" aria-hidden="true">i</span>
+        <div class="callout__body">
+          <span class="callout__label">Nota</span>
+          <p>
+            O checklist pode ser impresso e assinado. Em caso de item não
+            aplicável, registre a justificativa no campo de observações.
+          </p>
+        </div>
+      </aside>
+
+      <h3 class="subsection-title" id="sec-10-1">10.1 Registro de execução</h3>
+      <table class="table table--form">
+        <caption>Preenchimento manual após a validação</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Data</th>
+            <td>____ / ____ / ________</td>
+            <th scope="row">Responsável</th>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="row">Unidade</th>
+            <td></td>
+            <th scope="row">Assinatura</th>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 10 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 11 — SEÇÃO 11 (SUPORTE)
+       ===================================================================== -->
+  <article class="page" data-page="11" aria-labelledby="sec-11">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Seção 11 — Suporte</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-11">
+        <span class="section-title__number">11</span>
+        Suporte
+      </h2>
+
+      <div class="support-card">
+        <div class="support-card__intro">
+          <strong>Suporte técnico SEMUSA</strong>
+          <p>
+            Abra um chamado com a equipe responsável antes de realizar
+            alterações fora do procedimento padrão.
+          </p>
+        </div>
+        <dl class="support-card__data">
+          <div>
+            <dt>E-mail</dt>
+            <dd><a href="mailto:gecav.semusa@portovelho.ro.gov.br">gecav.semusa@portovelho.ro.gov.br</a></dd>
+          </div>
+          <div>
+            <dt>Atendimento</dt>
+            <dd>Dias úteis, conforme expediente da SEMUSA</dd>
+          </div>
+          <div>
+            <dt>Informe ao abrir chamado</dt>
+            <dd>Código do manual (<code>MAN-BPAMAG0501-001</code>), versão do manual (<code>1.0 (08/12/2026)</code>), hash do instalador usado, versão do Windows e do Firebird na estação, descrição do erro / print da tela / log do <code>gbak</code> se houver.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <h3 class="subsection-title" id="sec-11-1">11.1 Fontes oficiais consultadas</h3>
+      <ul>
+        <li>Portal SIA/DATASUS: <a href="https://sia.datasus.gov.br" target="_blank" rel="noopener">sia.datasus.gov.br</a> (aba BPA → downloads)</li>
+        <li>Manual Operacional BPA Magnético (DATASUS) — estrutura de instalação e dependência do Firebird</li>
+        <li>POP HC-UFTM "Instalação/Atualização dos Sistemas de Faturamento do SUS" (Gov.br)</li>
+        <li>Wiki DATASUS RJ — BPA: <a href="https://wiki.saude.gov.br/sia/index.php/BPA" target="_blank" rel="noopener">wiki.saude.gov.br/sia/index.php/BPA</a></li>
+      </ul>
+
+      <h3 class="subsection-title" id="sec-11-2">11.2 Lacunas / itens a validar com a equipe SEMUSA</h3>
+      <ul>
+        <li>Versão exata exibida pelo instalador <code>BPAMAG0501.exe</code> (não encontrada em strings estáticas).</li>
+        <li>Caminho padrão de instalação usado pela SEMUSA (<code>C:\DATASUS\BPA</code>, <code>C:\BPA</code>, outro?).</li>
+        <li>Senha padrão do SYSDBA adotada nas unidades (recomenda-se alterar de <code>masterkey</code>).</li>
+        <li>Procedimento oficial de importação do BDSIA no BPA atual (pode variar entre versões do programa).</li>
+        <li>Necessidade de reiniciar a estação após a atualização (não documentado oficialmente).</li>
+      </ul>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 11 de 12</span>
+    </footer>
+  </article>
+
+  <!-- =====================================================================
+       PÁGINA 12 — HISTÓRICO DE REVISÕES
+       ===================================================================== -->
+  <article class="page" data-page="12" aria-labelledby="sec-12">
+    <header class="page-header">
+      <div class="page-header__brand">
+        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+        <div class="page-header__org">
+          <strong>SEMUSA</strong>
+          <span>Secretaria Municipal de Saúde</span>
+        </div>
+      </div>
+      <div class="page-header__doc">
+        <strong>Manual BPAMAG0501 — BPA Magnético</strong>
+        <span>Histórico de revisões</span>
+      </div>
+    </header>
+
+    <div class="page-main">
+      <h2 class="section-title" id="sec-12">
+        <span class="section-title__number">12</span>
+        Histórico de revisões deste manual
+      </h2>
+
+      <table class="table">
+        <caption>Controle de versões do documento</caption>
+        <thead>
+          <tr>
+            <th scope="col">Versão</th>
+            <th scope="col">Data</th>
+            <th scope="col">Descrição da alteração</th>
+            <th scope="col">Responsável</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1.0</td>
+            <td>08/12/2026</td>
+            <td>Criação inicial baseada em fontes oficiais DATASUS (Portal SIA, FTP, Wiki, POP HC-UFTM) e análise estática do binário.</td>
+            <td>SEMUSA — Suporte BPA</td>
+          </tr>
+          <tr>
+            <td>—</td>
+            <td>—</td>
+            <td>[Preencher na próxima revisão]</td>
+            <td>[Preencher]</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small mb-0">
+        Próxima revisão: a definir após homologação do instalador em ambiente de teste e validação dos itens de lacunas.
+      </p>
+    </div>
+
+    <footer class="page-footer">
+      <span class="page-footer__code">MAN-BPAMAG0501-001 • v1.0</span>
+      <span>Uso interno</span>
+      <span class="page-footer__page">Página 12 de 12</span>
+    </footer>
+  </article>
+
+</body>
+</html>
