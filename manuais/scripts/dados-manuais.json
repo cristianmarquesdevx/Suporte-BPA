@@ -1,0 +1,187 @@
+{
+  "hoje": "08/12/2026",
+  "manuais": [
+    {
+      "id": "bpa",
+      "pasta": "bpa",
+      "arquivo": "manual-bpa.html",
+      "pdf": "manual-bpa.pdf",
+      "titulo": "BPAMAG0501 (BPA Magn\u00e9tico)",
+      "tituloCurto": "BPA Magn\u00e9tico",
+      "codigo": "MAN-BPAMAG0501-001",
+      "arquivoInstalador": "BPAMAG0501.exe",
+      "tamanho": "7.785.512 bytes (~7,8 MB)",
+      "sha256": "56681AA73A69FE5AE7A8610198053EF36D11A63C62C51140D189E6749F593113",
+      "tipoEmpacotamento": "Inno Setup (n\u00e3o assinado digitalmente)",
+      "versaoRecurso": "\"BPA Magn\u00e9tico Setup\"",
+      "fonteOficial": "sia.datasus.gov.br \u2192 aba BPA",
+      "dependencia": "Firebird (banco de dados) deve estar instalado e servi\u00e7o ativo",
+      "publico": "T\u00e9cnicos de TI das unidades de sa\u00fade, analistas de suporte SEMUSA e operadores autorizados com acesso administrativo ao Windows.",
+      "paginas": 11,
+      "secoes": {
+        "1": {
+          "titulo": "Sobre este manual",
+          "conteudo": "Este documento descreve o procedimento de instala\u00e7\u00e3o limpa e atualiza\u00e7\u00e3o do <strong>BPA Magn\u00e9tico</strong> (Boletim de Produ\u00e7\u00e3o Ambulatorial), vers\u00e3o distribu\u00edda como <code>BPAMAG0501.exe</code>. O instalador \u00e9 do tipo <strong>Inno Setup</strong>, funciona tanto para instala\u00e7\u00e3o nova quanto para atualiza\u00e7\u00e3o de vers\u00e3o existente, e <strong>n\u00e3o possui assinatura digital</strong> \u2014 verifique a origem e o hash SHA-256 antes de executar.",
+          "publico": "P\u00fablico-alvo: t\u00e9cnicos de TI das unidades de sa\u00fade, analistas de suporte SEMUSA e operadores autorizados com acesso administrativo ao Windows.",
+          "fonte": "Fonte oficial: Portal SIA/DATASUS \u2014 <a href=\"https://sia.datasus.gov.br\" target=\"_blank\" rel=\"noopener\">sia.datasus.gov.br</a> (aba BPA). O instalador neste reposit\u00f3rio \u00e9 c\u00f3pia do arquivo oficial para uso interno da SEMUSA.",
+          "alerta": "Os bin\u00e1rios do DATASUS <strong>n\u00e3o s\u00e3o assinados digitalmente</strong>. Antes de executar:<ol><li>Confira o <strong>SHA-256</strong> acima com o hash do arquivo recebido.</li><li>Confirme a origem (portal oficial <code>sia.datasus.gov.br</code> ou reposit\u00f3rio interno SEMUSA).</li><li>Execute em esta\u00e7\u00e3o de teste antes de aplicar em produ\u00e7\u00e3o.</li></ol>"
+        },
+        "2": {
+          "titulo": "Identifica\u00e7\u00e3o do arquivo",
+          "tabela": [
+            ["Nome do arquivo", "<code>BPAMAG0501.exe</code>"],
+            ["Tamanho", "7.785.512 bytes (~7,8 MB)"],
+            ["SHA-256", "<code class=\"mono\">56681AA73A69FE5AE7A8610198053EF36D11A63C62C51140D189E6749F593113</code>"],
+            ["Tipo", "Instalador Inno Setup (autoextra\u00edvel)"],
+            ["Assinatura digital", "<strong>N\u00e3o assinado</strong> \u2014 conferir hash antes de executar"],
+            ["Vers\u00e3o do recurso", "\"BPA Magn\u00e9tico Setup\" (descri\u00e7\u00e3o do arquivo)"],
+            ["Origem oficial", "<code>sia.datasus.gov.br</code> \u2192 aba BPA \u2192 download"],
+            ["Depend\u00eancia cr\u00edtica", "<strong>Firebird</strong> (banco de dados) instalado e servi\u00e7o ativo"]
+          ],
+          "nota": "O BPA Magn\u00e9tico <strong>n\u00e3o instala programa</strong> isoladamente; ele \u00e9 o sistema principal que depende do Firebird e das tabelas SIA (BDSIA)."
+        },
+        "3": {
+          "titulo": "Antes de come\u00e7ar",
+          "prereqs": [
+            ["Sistema operacional", "Windows 10 ou 11 (64 bits), preferencialmente com atualiza\u00e7\u00f5es de seguran\u00e7a aplicadas."],
+            ["Privil\u00e9gios administrativos", "Conta de usu\u00e1rio com <strong>direitos de administrador local</strong> (necess\u00e1rio para instalar servi\u00e7o, gravar em <code>Program Files</code> e registrar DLLs)."],
+            ["Firebird instalado e rodando", "Servi\u00e7o \"Firebird Guardian\" ou \"Firebird Server\" ativo (<code>services.msc</code>). Porta <strong>3050/TCP</strong> liberada no firewall local (ou exce\u00e7\u00e3o para <code>fbserver.exe</code> / <code>fbguard.exe</code>). Cliente <code>fbclient.dll</code> (e <code>gds32.dll</code> se legado) acess\u00edvel no <code>PATH</code> do sistema ou na pasta do BPA."],
+            ["Espa\u00e7o em disco", "M\u00ednimo <strong>2 GB livres</strong> na unidade de destino (instalador + tabelas + banco de dados)."],
+            ["Rede", "Acesso \u00e0 intranet municipal para valida\u00e7\u00e3o de tabelas e sincroniza\u00e7\u00e3o, se aplic\u00e1vel."],
+            ["Janela de manuten\u00e7\u00e3o", "Agende fora do hor\u00e1rio de pico de atendimento (recomendado: final de expediente ou fim de semana)."]
+          ],
+          "recomendados": [
+            "Ponto de restaura\u00e7\u00e3o do Windows criado (<code>SystemPropertiesProtection.exe</code>).",
+            "Backup da pasta de instala\u00e7\u00e3o atual do BPA (ex.: <code>C:\\DATASUS\\BPA</code> ou <code>C:\\BPA</code>).",
+            "Backup do banco de dados Firebird (<code>.fdb</code>) via <code>gbak</code>.",
+            "C\u00f3pia do <code>BPA_LEIAME.txt</code> ou notas de vers\u00e3o, se dispon\u00edvel no portal."
+          ],
+          "backupAviso": "<strong>Nunca atualize o BPA sem antes fazer backup do banco Firebird (<code>.fdb</code>)</strong>. Use <code>gbak</code> (instalado com o Firebird):<pre class=\"mono\"><code>gbak -b -v -user SYSDBA -password masterkey localhost/3050:C:\\DATASUS\\BPA\\DADOS\\BPA.FDB C:\\Backup\\BPA_antes_atualizacao_$(date +%Y%m%d).gbk</code></pre>Guarde o <code>.gbk</code> em local seguro e teste a restaura\u00e7\u00e3o em ambiente isolado.",
+          "pontoRestauracao": "Crie um ponto de restaura\u00e7\u00e3o antes de iniciar: <code>SystemPropertiesProtection.exe</code> \u2192 Criar \u2192 \"Pr\u00e9-atualiza\u00e7\u00e3o BPA\"."
+        },
+        "4": {
+          "titulo": "Instala\u00e7\u00e3o limpa (esta\u00e7\u00e3o sem BPA pr\u00e9vio)",
+          "contexto": "Esta\u00e7\u00e3o de trabalho que nunca teve o BPA instalado, ou onde a pasta anterior foi removida completamente.",
+          "passos": [
+            ["Prepare o Firebird", "Se ainda n\u00e3o houver Firebird na m\u00e1quina, instale-o <strong>antes</strong> do BPA (ver manual do Firebird). Confirme que o servi\u00e7o est\u00e1 <strong>Iniciado</strong> e o tipo de inicializa\u00e7\u00e3o \u00e9 <strong>Autom\u00e1tico</strong>."],
+            ["Obtenha o instalador", "Copie <code>BPAMAG0501.exe</code> para uma pasta local (ex.: <code>C:\\Instaladores\\BPA\\</code>). <strong>N\u00e3o execute de compartilhamento de rede</strong>."],
+            ["Execute como administrador", "Clique com o bot\u00e3o direito em <code>BPAMAG0501.exe</code> \u2192 <strong>Executar como administrador</strong>."],
+            ["Assistente de instala\u00e7\u00e3o", "<strong>Tela de boas-vindas</strong> \u2192 <strong>Avan\u00e7ar</strong>.<br><strong>Licen\u00e7a</strong> \u2192 <strong>Aceito os termos</strong> \u2192 <strong>Avan\u00e7ar</strong>.<br><strong>Diret\u00f3rio de destino:</strong> aceite o padr\u00e3o sugerido (ex.: <code>C:\\DATASUS\\BPA</code> ou <code>C:\\BPA</code>). <strong>Anote este caminho</strong> \u2014 ser\u00e1 necess\u00e1rio para configurar o acesso ao banco.<br><strong>Componentes:</strong> mantenha todos marcados (programa + tabelas + utilit\u00e1rios).<br><strong>Instalar</strong> \u2192 aguarde a conclus\u00e3o (descompacta\u00e7\u00e3o, registro de DLLs, cria\u00e7\u00e3o de atalhos)."],
+            ["Configura\u00e7\u00e3o inicial do BPA", "Abra o BPA (atalho na \u00c1rea de Trabalho ou Menu Iniciar).<br>Na primeira execu\u00e7\u00e3o, o sistema solicitar\u00e1 o <strong>caminho do banco de dados</strong> (ex.: <code>localhost/3050:C:\\DATASUS\\BPA\\DADOS\\BPA.FDB</code>).<br>Informe usu\u00e1rio <code>SYSDBA</code> e senha do Firebird (padr\u00e3o <code>masterkey</code>, <strong>altere em produ\u00e7\u00e3o</strong>).<br>Se for a primeira instala\u00e7\u00e3o na unidade, o BPA criar\u00e1 o banco vazio e solicitar\u00e1 importa\u00e7\u00e3o das tabelas."],
+            ["Importa\u00e7\u00e3o das tabelas SIA (BDSIA)", "Baixe o kit de tabelas atual (<code>BDSIA202611a.exe</code> ou vers\u00e3o mais recente do portal).<br>No BPA, menu <strong>Tabelas \u2192 Importar tabelas SIA</strong> \u2192 aponte para o execut\u00e1vel do BDSIA extra\u00eddo.<br>Aguarde a importa\u00e7\u00e3o de todas as tabelas (procedimentos, CID, CEP, faixa de APAC/RAAS, etc.)."],
+            ["Cadastro da unidade e gestor", "Menu <strong>Cadastros \u2192 Unidade de Sa\u00fade</strong> \u2192 preencha CNES, nome, endere\u00e7o, compet\u00eancia inicial.<br>Menu <strong>Cadastros \u2192 Gestor</strong> \u2192 informe dados do respons\u00e1vel t\u00e9cnico."],
+            ["Teste de funcionamento", "Lance um atendimento de teste (paciente fict\u00edcio, procedimento simples).<br>Gere um relat\u00f3rio de produ\u00e7\u00e3o (BPA) e confira se n\u00e3o h\u00e1 erros de conex\u00e3o ou tabela ausente."]
+          ],
+          "dica": "Mantenha a pasta de extra\u00e7\u00e3o do BDSIA at\u00e9 confirmar que a importa\u00e7\u00e3o foi bem-sucedida e a compet\u00eancia foi processada no SIA."
+        },
+        "5": {
+          "titulo": "Atualiza\u00e7\u00e3o de uma instala\u00e7\u00e3o existente (preservando dados)",
+          "contexto": "Esta\u00e7\u00e3o que j\u00e1 possui BPA funcional, com banco de dados e dados de produ\u00e7\u00e3o. O instalador Inno Setup <strong>atualiza os arquivos do programa</strong> mas <strong>n\u00e3o apaga nem sobrescreve o banco de dados (<code>.fdb</code>)</strong> nem as tabelas importadas.",
+          "passos": [
+            ["Fa\u00e7a backup completo (obrigat\u00f3rio)", "Banco Firebird: <code>gbak -b ...</code> (ver se\u00e7\u00e3o Seguran\u00e7a e backup).<br>Pasta de instala\u00e7\u00e3o: copie <code>C:\\DATASUS\\BPA</code> (ou pasta equivalente) para <code>C:\\Backup\\BPA_antes_$(date +%Y%m%d)</code>."],
+            ["Feche o BPA e aplica\u00e7\u00f5es relacionadas", "Encerre o BPA Magn\u00e9tico, o gerenciador de banco (se aberto) e qualquer outro programa que possa travar arquivos na pasta de instala\u00e7\u00e3o."],
+            ["Pare o servi\u00e7o do Firebird (recomendado)", "<code>net stop \"Firebird Guardian\"</code> e <code>net stop \"Firebird Server\"</code> \u2014 evita travas durante a substitui\u00e7\u00e3o de DLLs cliente (<code>fbclient.dll</code>, <code>gds32.dll</code>)."],
+            ["Execute o instalador como administrador", "<code>BPAMAG0501.exe</code> \u2192 <strong>Executar como administrador</strong>.<br>O Inno Setup detectar\u00e1 a instala\u00e7\u00e3o anterior e perguntar\u00e1 se deseja <strong>atualizar</strong>. Confirme.<br>Mantenha o <strong>mesmo diret\u00f3rio de destino</strong> da instala\u00e7\u00e3o original.<br>N\u00e3o marque \"Remover dados do usu\u00e1rio\" ou op\u00e7\u00f5es semelhantes, se apresentadas."],
+            ["Reinicie o servi\u00e7o do Firebird", "<code>net start \"Firebird Guardian\"</code> (o Guardian inicia o Server automaticamente)."],
+            ["Abra o BPA e valide", "O programa deve abrir direto no banco existente (n\u00e3o pedir configura\u00e7\u00e3o de conex\u00e3o). Verifique se a <strong>vers\u00e3o exibida no rodap\u00e9/sobre</strong> corresponde \u00e0 nova (ex.: 05.01 ou conforme tela inicial)."],
+            ["Atualize as tabelas SIA (BDSIA) \u2014 sempre ap\u00f3s atualizar o programa", "Baixe o <code>BDSIA</code> mais recente (vers\u00e3o obrigat\u00f3ria vigente).<br>No BPA: <strong>Tabelas \u2192 Importar tabelas SIA</strong> \u2192 selecione o execut\u00e1vel do BDSIA.<br>Confirme a substitui\u00e7\u00e3o das tabelas antigas.<br><strong>Importante:</strong> a importa\u00e7\u00e3o <strong>n\u00e3o apaga dados de produ\u00e7\u00e3o</strong> (atendimentos, pacientes), apenas atualiza as tabelas de dom\u00ednio (procedimentos, CID, CEP, faixas, etc.)."],
+            ["Valida\u00e7\u00e3o p\u00f3s-atualiza\u00e7\u00e3o", "Ver se\u00e7\u00e3o Valida\u00e7\u00e3o p\u00f3s-instala\u00e7\u00e3o."]
+          ],
+          "aviso": "Se a atualiza\u00e7\u00e3o falhar, <strong>n\u00e3o tente contornar mensagens de erro</strong>. Siga o procedimento de revers\u00e3o (rollback) na se\u00e7\u00e3o Como reverter e acione o suporte SEMUSA."
+        },
+        "6": {
+          "titulo": "Valida\u00e7\u00e3o p\u00f3s-instala\u00e7\u00e3o",
+          "intro": "Execute todas as verifica\u00e7\u00f5es abaixo ap\u00f3s instala\u00e7\u00e3o limpa ou atualiza\u00e7\u00e3o. Registre as evid\u00eancias no chamado de suporte ou planilha de controle da unidade.",
+          "tabela": [
+            ["1", "Vers\u00e3o do programa", "Menu Ajuda \u2192 Sobre / rodap\u00e9 da tela principal", "Captura de tela com vers\u00e3o"],
+            ["2", "Conex\u00e3o com Firebird", "Abrir BPA \u2192 logar \u2192 acessar qualquer cadastro", "Sem erro \"Unable to complete network request\""],
+            ["3", "Tabelas SIA importadas", "Menu Tabelas \u2192 Procedimentos \u2192 contar registros", "N\u00famero compat\u00edvel com vers\u00e3o do BDSIA"],
+            ["4", "Lan\u00e7amento de teste", "Inserir atendimento fict\u00edcio \u2192 gravar \u2192 consultar", "Registro aparece na grade"],
+            ["5", "Gera\u00e7\u00e3o de BPA", "Menu Relat\u00f3rios \u2192 Produ\u00e7\u00e3o Ambulatorial \u2192 gerar", "Arquivo <code>.txt</code> v\u00e1lido (sem erros de layout)"],
+            ["6", "Servi\u00e7o Firebird ativo", "<code>services.msc</code> \u2192 Firebird Guardian = Em execu\u00e7\u00e3o", "Captura do services.msc"],
+            ["7", "Porta 3050 ouvindo", "<code>netstat -an | findstr 3050</code>", "<code>TCP 0.0.0.0:3050 LISTENING</code>"]
+          ],
+          "dica": "Registre todas as evid\u00eancias no chamado de suporte ou planilha de controle da unidade."
+        },
+        "7": {
+          "titulo": "Como reverter (rollback)",
+          "intro": "Se a atualiza\u00e7\u00e3o causar falha irrecuper\u00e1vel (erro ao abrir, banco corrompido, tabelas incompat\u00edveis):",
+          "passos": [
+            ["Pare o Firebird", "<code>net stop \"Firebird Guardian\"</code> / <code>net stop \"Firebird Server\"</code>."],
+            ["Restaure a pasta do programa", "Renomeie a pasta atual (ex.: <code>C:\\DATASUS\\BPA</code> \u2192 <code>C:\\DATASUS\\BPA_falhou</code>) e copie o backup da pasta anterior para o local original."],
+            ["Restaure o banco de dados (se foi alterado ou corrompido)", "<pre class=\"mono\"><code>gbak -c -v -user SYSDBA -password masterkey C:\\Backup\\BPA_antes_atualizacao_YYYYMMDD.gbk localhost/3050:C:\\DATASUS\\BPA\\DADOS\\BPA.FDB</code></pre><p class=\"small\"><strong>ATEN\u00c7\u00c3O:</strong> O restore <strong>sobrescreve</strong> o banco atual. S\u00f3 fa\u00e7a se tiver certeza de que o backup est\u00e1 \u00edntegro.</p>"],
+            ["Reinicie o Firebird e teste", "<code>net start \"Firebird Guardian\"</code> e teste a abertura do BPA."],
+            ["Se persistir, acione o suporte SEMUSA", "Envie log de erro, hash do instalador usado e print da tela de erro."]
+          ],
+          "perigo": "Rollback de base <strong>APAGA dados digitados ap\u00f3s o backup</strong>. S\u00f3 execute se houver backup v\u00e1lido. Registre o que ser\u00e1 perdido."
+        },
+        "8": {
+          "titulo": "Solu\u00e7\u00e3o de problemas",
+          "tabela": [
+            ["\"Unable to complete network request to host\"", "Firebird parado ou porta 3050 bloqueada", "Iniciar servi\u00e7o no <code>services.msc</code>; liberar porta no firewall"],
+            ["\"Your user name and password are not defined\"", "Senha do SYSDBA incorreta ou n\u00e3o configurada no BPA", "Verificar/atualizar senha no menu Configura\u00e7\u00e3o do BPA"],
+            ["Tabelas SIA vazias ou desatualizadas", "BDSIA n\u00e3o importado ap\u00f3s atualiza\u00e7\u00e3o", "Executar <strong>Tabelas \u2192 Importar tabelas SIA</strong> com BDSIA vigente"],
+            ["Erro \"File not found: fbclient.dll\"", "Cliente Firebird n\u00e3o no PATH ou vers\u00e3o 32/64 bits incompat\u00edvel", "Copiar <code>fbclient.dll</code> (e <code>gds32.dll</code>) para a pasta do BPA ou adicionar <code>$(Firebird)\\bin</code> ao PATH do sistema"],
+            ["Instalador falha com \"Access denied\"", "Sem privil\u00e9gios de administrador", "Executar como administrador (bot\u00e3o direito \u2192 Executar como administrador)"],
+            ["Ap\u00f3s atualiza\u00e7\u00e3o, BPA abre mas d\u00e1 erro ao gravar", "Permiss\u00e3o de escrita na pasta de dados / banco", "Verificar se usu\u00e1rio tem controle total em <code>C:\\DATASUS\\BPA\\DADOS</code>"],
+            ["Vers\u00e3o exibida n\u00e3o confere com instalador", "Atalhos apontando para instala\u00e7\u00e3o antiga / pasta errada", "Verificar propriedades do atalho; reinstalar no diret\u00f3rio correto"]
+          ]
+        },
+        "9": {
+          "titulo": "Checklist final",
+          "intro": "Antes de liberar o uso, confira os itens abaixo. Marque cada caixa ap\u00f3s a valida\u00e7\u00e3o e anexe as evid\u00eancias ao chamado.",
+          "checklist": [
+            "Hash SHA-256 do <code>BPAMAG0501.exe</code> conferido com o informado neste manual.",
+            "Ponto de restaura\u00e7\u00e3o do Windows criado.",
+            "Backup do banco Firebird (<code>.gbk</code>) realizado e validado.",
+            "Backup da pasta de instala\u00e7\u00e3o do BPA copiado para local seguro.",
+            "Firebird instalado, servi\u00e7o ativo, porta 3050 acess\u00edvel.",
+            "Instalador executado <strong>como administrador</strong>.",
+            "Diret\u00f3rio de destino <strong>id\u00eantico</strong> ao da instala\u00e7\u00e3o anterior (em atualiza\u00e7\u00e3o).",
+            "Servi\u00e7o Firebird reiniciado ap\u00f3s instala\u00e7\u00e3o/atualiza\u00e7\u00e3o.",
+            "BPA abre, conecta ao banco e exibe vers\u00e3o correta.",
+            "<strong>Tabelas SIA (BDSIA) importadas</strong> com vers\u00e3o obrigat\u00f3ria vigente.",
+            "Teste de lan\u00e7amento e gera\u00e7\u00e3o de BPA conclu\u00eddo sem erros.",
+            "Evid\u00eancias (prints, logs) anexadas ao chamado/registro da unidade.",
+            "Respons\u00e1vel t\u00e9cnico assina/registra a conclus\u00e3o."
+          ],
+          "nota": "O checklist pode ser impresso e assinado. Em caso de item n\u00e3o aplic\u00e1vel, registre a justificativa no campo de observa\u00e7\u00f5es.",
+          "registro": true
+        },
+        "10": {
+          "titulo": "Suporte",
+          "card": {
+            "titulo": "Suporte t\u00e9cnico SEMUSA",
+            "texto": "Abra um chamado com a equipe respons\u00e1vel antes de realizar altera\u00e7\u00f5es fora do procedimento padr\u00e3o.",
+            "dados": [
+              ["E-mail", "<a href=\"mailto:gecav.semusa@portovelho.ro.gov.br\">gecav.semusa@portovelho.ro.gov.br</a>"],
+              ["Atendimento", "Dias \u00fateis, conforme expediente da SEMUSA"],
+              ["Informe ao abrir chamado", "C\u00f3digo do manual (<code>MAN-BPAMAG0501-001</code>), vers\u00e3o do manual (<code>1.0 (08/12/2026)</code>), hash do instalador usado, vers\u00e3o do Windows e do Firebird na esta\u00e7\u00e3o, descri\u00e7\u00e3o do erro / print da tela / log do <code>gbak</code> se houver."]
+            ]
+          },
+          "fontes": [
+            "Portal SIA/DATASUS: <a href=\"https://sia.datasus.gov.br\" target=\"_blank\" rel=\"noopener\">sia.datasus.gov.br</a> (aba BPA \u2192 downloads)",
+            "Manual Operacional BPA Magn\u00e9tico (DATASUS) \u2014 estrutura de instala\u00e7\u00e3o e depend\u00eancia do Firebird",
+            "POP HC-UFTM \"Instala\u00e7\u00e3o/Atualiza\u00e7\u00e3o dos Sistemas de Faturamento do SUS\" (Gov.br)",
+            "Wiki DATASUS RJ \u2014 BPA: <a href=\"https://wiki.saude.gov.br/sia/index.php/BPA\" target=\"_blank\" rel=\"noopener\">wiki.saude.gov.br/sia/index.php/BPA</a>"
+          ],
+          "lacunas": [
+            "Vers\u00e3o exata exibida pelo instalador <code>BPAMAG0501.exe</code> (n\u00e3o encontrada em strings est\u00e1ticas).",
+            "Caminho padr\u00e3o de instala\u00e7\u00e3o usado pela SEMUSA (<code>C:\\DATASUS\\BPA</code>, <code>C:\\BPA</code>, outro?).",
+            "Senha padr\u00e3o do SYSDBA adotada nas unidades (recomenda-se alterar de <code>masterkey</code>).",
+            "Procedimento oficial de importa\u00e7\u00e3o do BDSIA no BPA atual (pode variar entre vers\u00f5es do programa).",
+            "Necessidade de reiniciar a esta\u00e7\u00e3o ap\u00f3s a atualiza\u00e7\u00e3o (n\u00e3o documentado oficialmente)."
+          ]
+        },
+        "11": {
+          "titulo": "Hist\u00f3rico de revis\u00f5es",
+          "tabela": [
+            ["1.0", "08/12/2026", "Cria\u00e7\u00e3o inicial baseada em fontes oficiais DATASUS (Portal SIA, FTP, Wiki, POP HC-UFTM) e an\u00e1lise est\u00e1tica do bin\u00e1rio.", "SEMUSA \u2014 Suporte BPA"],
+            ["\u2014", "\u2014", "[Preencher na pr\u00f3xima revis\u00e3o]", "[Preencher]"]
+          ],
+          "proxima": "Pr\u00f3xima revis\u00e3o: a definir ap\u00f3s homologa\u00e7\u00e3o do instalador em ambiente de teste e valida\u00e7\u00e3o dos itens de lacunas."
+        }
+      }
+    }
+  ]
+}

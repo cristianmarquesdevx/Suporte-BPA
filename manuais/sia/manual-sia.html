@@ -4,1236 +4,177 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Manual de Instalação e Atualização — BDSIA/SIA-SUS (BDSIA202611a.exe) | SEMUSA</title>
+  <title>Manual de Instalação e Atualização — BDSIA/SIA-SUS | SEMUSA</title>
   <meta name="author" content="Secretaria Municipal de Saúde de Porto Velho — SEMUSA">
-  <meta name="description" content="Manual técnico de extração e importação das tabelas SIA/SUS (BDSIA202611a.exe) para BPA Magnético e SIA.">
+  <meta name="description" content="Manual técnico de extração e importação das tabelas SIA/SUS para BPA Magnético e SIA.">
   <meta name="keywords" content="SEMUSA, BDSIA, SIA-SUS, tabelas, SIGTAP, instalação, atualização, DATASUS, Porto Velho">
-  <link rel="stylesheet" href="../../template/manual.css">
+  <link rel="stylesheet" href="../template/manual.css">
 </head>
 <body>
 
-  <!-- =====================================================================
-       PÁGINA 1 — CAPA
-       ===================================================================== -->
+  <!-- PÁGINA 1 — CAPA -->
   <article class="page page--cover" data-page="1" aria-labelledby="titulo-manual">
     <div class="cover">
-      <div class="cover__band" aria-hidden="true">
-        <span class="cover__band-blue"></span>
-        <span class="cover__band-green"></span>
-      </div>
-
+      <div class="cover__band" aria-hidden="true"><span class="cover__band-blue"></span><span class="cover__band-green"></span></div>
       <div class="cover__inner">
         <header class="cover__top">
-          <img class="cover__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-          <div class="cover__org">
-            <span class="cover__org-name">Prefeitura de Porto Velho</span>
-            <span class="cover__org-dept">Secretaria Municipal de Saúde</span>
-            <span class="badge badge--green">SEMUSA</span>
-          </div>
+          <img class="cover__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
+          <div class="cover__org"><span class="cover__org-name">Prefeitura de Porto Velho</span><span class="cover__org-dept">Secretaria Municipal de Saúde</span><span class="badge badge--green">SEMUSA</span></div>
         </header>
-
         <div class="cover__hero">
           <p class="cover__kicker">Manual técnico • SIA/SUS</p>
-          <h1 class="cover__title" id="titulo-manual">
-            Manual de Instalação<br>
-            <span class="cover__title-accent">e Atualização</span>
-          </h1>
-          <p class="cover__subtitle">
-            BDSIA202611a.exe — Base de Dados do SIA/SUS<br>
-            Versão do documento 1.0 — Emissão 08/12/2026
-          </p>
+          <h1 class="cover__title" id="titulo-manual">Manual de Instalação<br><span class="cover__title-accent">e Atualização</span></h1>
+          <p class="cover__subtitle">BDSIA202611a (BDSIA/SIA-SUS) — Base de Dados do SIA/SUS<br>Versão do documento 1.0 — Emissão 08/12/2026</p>
           <div class="cover__rule" aria-hidden="true"></div>
-          <p class="cover__summary">
-            Este manual descreve os procedimentos para extração e aplicação das
-            tabelas nacionais do SIA/SUS contidas no arquivo BDSIA202611a.exe,
-            distribuído oficialmente pelo Ministério da Saúde/DATASUS via Portal
-            do SIA. Inclui importação no BPA Magnético e no SIA, validação,
-            reversão e solução de problemas.
-          </p>
-          <p class="cover__notice">
-            <strong>Classificação:</strong> Uso interno — SEMUSA<br>
-            <strong>Arquivo:</strong> BDSIA202611a.exe (9,7 MB, SHA-256: 32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2)<br>
-            <strong>Tipo:</strong> Autoextrator 7-Zip SFX (Console, v4.58 beta)
-          </p>
+          <p class="cover__summary">Este documento descreve os procedimentos para <strong>extração e aplicação das tabelas nacionais do SIA/SUS</strong> contidas no arquivo <strong>BDSIA202611a.exe</strong>, distribuído oficialmente pelo Ministério da Saúde/DATASUS via Portal do SIA (<a href="https://sia.datasus.gov.br" target="_blank" rel="noopener">sia.datasus.gov.br</a>).<br>O <strong>BDSIA</strong> (Base de Dados do SIA) é o pacote mensal de tabelas atualizadas — procedimentos do SIGTAP, valores, financiamentos, CID, CBO, municípios, complexidade, tipo de financiamento, etnia, caráter de atendimento, equipes, entre outros. Ele <strong>não é um sistema executável</strong>; é um conjunto de arquivos de dados que devem ser <strong>extraídos</strong> e depois <strong>importados</strong> no BPA Magnético e/ou no SIA (Sistema de Informações Ambulatoriais).<br>Público-alvo: técnicos de TI, analistas de faturamento, operadores de BPA/SIA, gestores de TI de secretarias municipais/estaduais.</p>
+          <p class="cover__notice"><strong>Classificação:</strong> Uso interno — SEMUSA<br><strong>Arquivo:</strong> BDSIA202611a.exe (10.199.349 bytes ~9,7 MB, SHA-256: 32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2)<br><strong>Tipo:</strong> Autoextrator 7-Zip SFX (Console, v4.58 beta)</p>
         </div>
-
-        <dl class="cover__meta">
-          <div class="cover__meta-item">
-            <dt>Código</dt>
-            <dd>MAN-BDSIA202611a-001</dd>
-          </div>
-          <div class="cover__meta-item">
-            <dt>Versão</dt>
-            <dd>1.0</dd>
-          </div>
-          <div class="cover__meta-item">
-            <dt>Emissão</dt>
-            <dd>08/12/2026</dd>
-          </div>
-          <div class="cover__meta-item">
-            <dt>Páginas</dt>
-            <dd>10</dd>
-          </div>
-        </dl>
-
-        <footer class="cover__footer">
-          <span>Secretaria Municipal de Saúde • Prefeitura de Porto Velho</span>
-          <span class="cover__page">Página 1 de 10</span>
-        </footer>
-      </div>
-    </div>
-  </article>
-
-  <!-- =====================================================================
-       PÁGINA 2 — FICHA TÉCNICA E SUMÁRIO
-       ===================================================================== -->
-  <article class="page" data-page="2" aria-labelledby="titulo-ficha">
-    <header class="page-header">
-      <div class="page-header__brand">
-        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-        <div class="page-header__org">
-          <strong>SEMUSA</strong>
-          <span>Secretaria Municipal de Saúde</span>
-        </div>
-      </div>
-      <div class="page-header__doc">
-        <strong>Manual BDSIA/SIA-SUS</strong>
-        <span>Ficha técnica e sumário</span>
-      </div>
-    </header>
-
-    <div class="page-main">
-      <h2 class="page-title" id="titulo-ficha">Ficha técnica</h2>
-      <p class="lead">
-        Identificação e controle do documento.
-      </p>
-
-      <table class="table table--meta">
-        <caption>Dados de controle e identificação do documento</caption>
-        <tbody>
-          <tr>
-            <th scope="row">Documento</th>
-            <td>Manual de Instalação e Atualização — BDSIA/SIA-SUS (BDSIA202611a.exe)</td>
-          </tr>
-          <tr>
-            <th scope="row">Código</th>
-            <td>MAN-BDSIA202611a-001</td>
-          </tr>
-          <tr>
-            <th scope="row">Versão do manual</th>
-            <td>1.0</td>
-          </tr>
-          <tr>
-            <th scope="row">Emissão</th>
-            <td>08/12/2026</td>
-          </tr>
-          <tr>
-            <th scope="row">Órgão responsável</th>
-            <td>Secretaria Municipal de Saúde de Porto Velho — SEMUSA</td>
-          </tr>
-          <tr>
-            <th scope="row">Unidade técnica</th>
-            <td>Coordenação de Tecnologia da Informação — SEMUSA</td>
-          </tr>
-          <tr>
-            <th scope="row">Público-alvo</th>
-            <td>Técnicos de TI, analistas de faturamento, operadores BPA/SIA, gestores de TI</td>
-          </tr>
-          <tr>
-            <th scope="row">Classificação</th>
-            <td>Uso interno</td>
-          </tr>
-          <tr>
-            <th scope="row">Arquivo BDSIA</th>
-            <td>BDSIA202611a.exe (10.199.349 bytes / 9,7 MB)</td>
-          </tr>
-          <tr>
-            <th scope="row">SHA-256</th>
-            <td class="mono">32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2</td>
-          </tr>
-          <tr>
-            <th scope="row">Data no portal DATASUS</th>
-            <td>12/11/2026</td>
-          </tr>
-          <tr>
-            <th scope="row">Nomenclatura</th>
-            <td>BDSIA + AAAA + MM + L (ex.: BDSIA202611a)</td>
-          </tr>
-          <tr>
-            <th scope="row">Tipo de arquivo</th>
-            <td>Autoextrator 7-Zip SFX (Console) — v4.58 beta</td>
-          </tr>
-          <tr>
-            <th scope="row">Conteúdo típico</th>
-            <td>Arquivos .DBF, .TAB, .C, .IDX, .FPT — tabelas SIGTAP, valores, CID, CBO, municípios, financiamento, equipes</td>
-          </tr>
-          <tr>
-            <th scope="row">Fonte oficial</th>
-            <td><a href="https://sia.datasus.gov.br/versao/listar_ftp_sia.php" target="_blank" rel="noopener">sia.datasus.gov.br/versao/listar_ftp_sia.php</a> · FTP: <code>ftp://arpoador.datasus.gov.br/siasus/sia/</code></td>
-          </tr>
-          <tr>
-            <th scope="row">Contato</th>
-            <td>gecav.semusa@portovelho.ro.gov.br</td>
-          </tr>
-          <tr>
-            <th scope="row">Elaboração</th>
-            <td>Equipe técnica SEMUSA</td>
-          </tr>
-          <tr>
-            <th scope="row">Revisão e aprovação</th>
-            <td>A definir</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2 class="page-title" id="titulo-sumario">Sumário</h2>
-      <nav aria-label="Sumário do documento">
-        <ol class="toc">
-          <li>
-            <a href="#sec-1">
-              <span class="toc__title">1. Sobre este manual</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">3</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-2">
-              <span class="toc__title">2. Identificação do arquivo</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">3</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-3">
-              <span class="toc__title">3. Antes de começar</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">4</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-4">
-              <span class="toc__title">4. Segurança e backup</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">4</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-5">
-              <span class="toc__title">5. Extração do BDSIA</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">5</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-6">
-              <span class="toc__title">6. Importação no BPA Magnético</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">6</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-7">
-              <span class="toc__title">7. Importação no SIA</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">7</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-8">
-              <span class="toc__title">8. Atualização de BDSIA (nova revisão)</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">8</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-9">
-              <span class="toc__title">9. Validação pós-importação</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">8</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-10">
-              <span class="toc__title">10. Como reverter (rollback)</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">9</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-11">
-              <span class="toc__title">11. Solução de problemas</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">9</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-12">
-              <span class="toc__title">12. Checklist final</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">10</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sec-13">
-              <span class="toc__title">13. Suporte</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__page">10</span>
-            </a>
-          </li>
-        </ol>
-      </nav>
-
-      <aside class="callout callout--info" role="note" aria-label="Nota importante">
-        <span class="callout__icon" aria-hidden="true">i</span>
-        <div class="callout__body">
-          <span class="callout__label">Nota</span>
-          <p>
-            O BDSIA <strong>não é um sistema executável</strong>; é um conjunto
-            de arquivos de dados que devem ser <strong>extraídos</strong> e
-            depois <strong>importados</strong> no BPA Magnético e/ou no SIA.
-            O arquivo <strong>não possui assinatura digital</strong>; confira o
-            SHA-256 antes de executar.
-          </p>
-        </div>
-      </aside>
-    </div>
-
-    <footer class="page-footer">
-      <span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span>
-      <span>Uso interno</span>
-      <span class="page-footer__page">Página 2 de 10</span>
-    </footer>
-  </article>
-
-  <!-- =====================================================================
-       PÁGINA 3 — SEÇÕES 1, 2 E 3
-       ===================================================================== -->
-  <article class="page" data-page="3" aria-labelledby="sec-1">
-    <header class="page-header">
-      <div class="page-header__brand">
-        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-        <div class="page-header__org">
-          <strong>SEMUSA</strong>
-          <span>Secretaria Municipal de Saúde</span>
-        </div>
-      </div>
-      <div class="page-header__doc">
-        <strong>Manual BDSIA/SIA-SUS</strong>
-        <span>Seções 1 a 3</span>
-      </div>
-    </header>
-
-    <div class="page-main">
-      <h2 class="section-title" id="sec-1">
-        <span class="section-title__number">1</span>
-        Sobre este manual
-      </h2>
-      <p>
-        Este documento descreve os procedimentos para <strong>extração e
-        aplicação das tabelas nacionais do SIA/SUS</strong> contidas no arquivo
-        <strong>BDSIA202611a.exe</strong>, distribuído oficialmente pelo
-        Ministério da Saúde/DATASUS via Portal do SIA
-        (<a href="https://sia.datasus.gov.br" target="_blank" rel="noopener">sia.datasus.gov.br</a>).
-      </p>
-      <p>
-        O <strong>BDSIA</strong> (Base de Dados do SIA) é o pacote mensal de
-        tabelas atualizadas — procedimentos do SIGTAP, valores, financiamentos,
-        CID, CBO, municípios, complexidade, tipo de financiamento, etnia,
-        caráter de atendimento, equipes, entre outros. Ele <strong>não é um
-        sistema executável</strong>; é um conjunto de arquivos de dados que
-        devem ser <strong>extraídos</strong> e depois <strong>importados</strong>
-        no BPA Magnético e/ou no SIA (Sistema de Informações Ambulatoriais).
-      </p>
-      <p>
-        Público-alvo: técnicos de TI, analistas de faturamento, operadores de
-        BPA/SIA, gestores de TI de secretarias municipais/estaduais.
-      </p>
-
-      <aside class="callout callout--danger" role="note" aria-label="Alerta de segurança">
-        <span class="callout__icon" aria-hidden="true">!</span>
-        <div class="callout__body">
-          <span class="callout__label">Alerta de segurança</span>
-          <p>
-            Os binários do DATASUS <strong>não são assinados digitalmente</strong>.
-            Antes de executar:
-          </p>
-          <ol>
-            <li>Confira a origem (deve ser <code>ftp://arpoador.datasus.gov.br/siasus/sia/</code> ou <code>https://sia.datasus.gov.br</code>).</li>
-            <li>Verifique o <strong>SHA-256</strong> do arquivo contra o valor conhecido.</li>
-            <li>Execute como <strong>Administrador</strong> apenas após validação.</li>
-            <li>O BDSIA é um <strong>autoextrator 7-Zip SFX (Console, versão do recurso 4.58 beta)</strong> — comportamento padrão de extrator 7-Zip.</li>
-          </ol>
-        </div>
-      </aside>
-
-      <h2 class="section-title" id="sec-2">
-        <span class="section-title__number">2</span>
-        Identificação do arquivo
-      </h2>
-
-      <table class="table table--meta">
-        <caption>Identificação do BDSIA202611a.exe</caption>
-        <tbody>
-          <tr>
-            <th scope="row">Nome do arquivo</th>
-            <td><code>BDSIA202611a.exe</code></td>
-          </tr>
-          <tr>
-            <th scope="row">Descrição</th>
-            <td>Pacote de tabelas SIA/SUS — competência 11/2026, revisão "a"</td>
-          </tr>
-          <tr>
-            <th scope="row">Tamanho confirmado</th>
-            <td>10.199.349 bytes (≈ 9,7 MB)</td>
-          </tr>
-          <tr>
-            <th scope="row">SHA-256</th>
-            <td class="mono">32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2</td>
-          </tr>
-          <tr>
-            <th scope="row">Data no portal DATASUS</th>
-            <td>12/11/2026</td>
-          </tr>
-          <tr>
-            <th scope="row">Nomenclatura</th>
-            <td><code>BDSIA</code> + <code>AAAA</code> (ano) + <code>MM</code> (mês competência) + <code>L</code> (letra de revisão: a, b, c...)</td>
-          </tr>
-          <tr>
-            <th scope="row">Tipo de arquivo</th>
-            <td>Autoextrator 7-Zip SFX (Console) — versão do recurso 4.58 beta</td>
-          </tr>
-          <tr>
-            <th scope="row">Conteúdo típico</th>
-            <td>Arquivos <code>.DBF</code>, <code>.TAB</code>, <code>.C</code>, <code>.IDX</code>, <code>.FPT</code>, layouts, dicionários — tabelas SIGTAP, valores, CID, CBO, municípios, financiamento, equipes, etc.</td>
-          </tr>
-          <tr>
-            <th scope="row">Fonte oficial</th>
-            <td><a href="https://sia.datasus.gov.br/versao/listar_ftp_sia.php" target="_blank" rel="noopener">sia.datasus.gov.br/versao/listar_ftp_sia.php</a> · FTP: <code>ftp://arpoador.datasus.gov.br/siasus/sia/BDSIA202611a.exe</code></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p class="small">
-        <strong>Importante:</strong> O BDSIA <strong>não instala programa</strong>. Ele apenas <strong>descompacta arquivos de tabela</strong> em uma pasta. A "instalação" efetiva ocorre quando esses arquivos são <strong>importados</strong> no BPA (Menu Operação → Importar Tabelas Nacionais do KIT BPA) ou no SIA (conforme manual do SIA).
-      </p>
-
-      <h2 class="section-title" id="sec-3">
-        <span class="section-title__number">3</span>
-        Antes de começar
-      </h2>
-
-      <h3 class="subsection-title" id="sec-3-1">3.1 Pré-requisitos</h3>
-
-      <table class="table">
-        <caption>Pré-requisitos para extração e importação do BDSIA</caption>
-        <thead>
-          <tr>
-            <th scope="col">Requisito</th>
-            <th scope="col">Detalhes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>BPA Magnético instalado</td>
-            <td>Versão compatível (ver rodapé do BPA: versão do sistema + versão do KIT).</td>
-          </tr>
-          <tr>
-            <td>Ou SIA instalado</td>
-            <td>Conforme manual de instalação do SIA/SUS.</td>
-          </tr>
-          <tr>
-            <td>Firebird rodando</td>
-            <td>Necessário para importação no BPA (base de dados ativa).</td>
-          </tr>
-          <tr>
-            <td>Espaço em disco</td>
-            <td>~50–100 MB livres para extração temporária + espaço na base.</td>
-          </tr>
-          <tr>
-            <td>Permissões</td>
-            <td>Usuário com direitos de <strong>Administrador</strong> para extrair; usuário operador do BPA/SIA para importar.</td>
-          </tr>
-          <tr>
-            <td>Competência correta</td>
-            <td>O BDSIA <strong>deve corresponder</strong> à competência de apresentação configurada no BPA/SIA (Menu Operação → Alterar Competência).</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 class="subsection-title" id="sec-3-2">3.2 Janela de manutenção</h3>
-      <ul class="checklist" aria-label="Janela de manutenção">
-        <li><span class="check-box" aria-hidden="true"></span><span><strong>Horário:</strong> preferencialmente antes da importação mensal de rotina (início do mês subsequente à competência).</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span><strong>Duração:</strong> extração 1–2 min; importação no BPA 2–10 min (depende do hardware/base).</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span><strong>Comunicação:</strong> avisar operadores que a importação travará o BPA temporariamente.</span></li>
-      </ul>
-    </div>
-
-    <footer class="page-footer">
-      <span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span>
-      <span>Uso interno</span>
-      <span class="page-footer__page">Página 3 de 10</span>
-    </footer>
-  </article>
-
-  <!-- =====================================================================
-       PÁGINA 4 — SEÇÃO 4 E 5
-       ===================================================================== -->
-  <article class="page" data-page="4" aria-labelledby="sec-4">
-    <header class="page-header">
-      <div class="page-header__brand">
-        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-        <div class="page-header__org">
-          <strong>SEMUSA</strong>
-          <span>Secretaria Municipal de Saúde</span>
-        </div>
-      </div>
-      <div class="page-header__doc">
-        <strong>Manual BDSIA/SIA-SUS</strong>
-        <span>Seções 4 e 5</span>
-      </div>
-    </header>
-
-    <div class="page-main">
-      <h2 class="section-title" id="sec-4">
-        <span class="section-title__number">4</span>
-        Segurança e backup
-      </h2>
-
-      <h3 class="subsection-title" id="sec-4-1">4.1 Checklist pré-extração/importação</h3>
-      <ul class="checklist" aria-label="Checklist pré-extração/importação">
-        <li><span class="check-box" aria-hidden="true"></span><span><strong>Backup da base de dados atual</strong> (BPA: <code>Operação → Backup/Restauração da Base</code> → arquivo <code>.fbk</code> com competência no nome; SIA: conforme manual do SIA).</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span><strong>Backup da pasta de instalação do BPA/SIA</strong> (cópia completa).</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span><strong>Confirmar SHA-256</strong> do <code>BDSIA202611a.exe</code> (ver seção "Identificação do arquivo").</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span><strong>Fechar BPA/SIA</strong> em todas as estações durante a importação.</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span><strong>Verificar competência</strong> configurada no BPA/SIA (deve ser 11/2026 para este BDSIA).</span></li>
-      </ul>
-
-      <aside class="callout callout--danger" role="note" aria-label="Atenção">
-        <span class="callout__icon" aria-hidden="true">!</span>
-        <div class="callout__body">
-          <span class="callout__label">Atenção</span>
-          <p>
-            <strong>NUNCA</strong> importe tabelas com usuários logados no
-            sistema. Risco de inconsistência de dicionário de dados e corrupção
-            de índices.
-          </p>
-        </div>
-      </aside>
-
-      <h2 class="section-title" id="sec-5">
-        <span class="section-title__number">5</span>
-        Extração do BDSIA (passo a passo)
-      </h2>
-      <p class="lead">
-        O BDSIA é um <strong>autoextrator 7-Zip SFX</strong>. Ao executar, abre
-        janela de extração padrão do 7-Zip.
-      </p>
-
-      <ol class="steps steps--roomy">
-        <li>
-          <span class="step-title">Baixar o arquivo oficial</span>
-          <p>Acesse <a href="https://sia.datasus.gov.br/versao/listar_ftp_sia.php" target="_blank" rel="noopener">sia.datasus.gov.br/versao/listar_ftp_sia.php</a> → localize <code>BDSIA202611a.exe</code> (12/11/2026, 9,7 MB) → salve em pasta conhecida (ex.: <code>C:\Instaladores\BDSIA\</code>).</p>
-        </li>
-        <li>
-          <span class="step-title">Validar integridade</span>
-          <pre class="mono"><code>Get-FileHash -Algorithm SHA256 "C:\Instaladores\BDSIA\BDSIA202611a.exe"
-# Esperado: 32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2</code></pre>
-        </li>
-        <li>
-          <span class="step-title">Criar pasta de extração dedicada</span>
-          <p>Ex.: <code>C:\BDSIA\202611a\</code> — <strong>não</strong> extraia dentro da pasta do BPA/SIA. Use pasta limpa por competência.</p>
-        </li>
-        <li>
-          <span class="step-title">Executar o BDSIA como Administrador</span>
-          <p>Botão direito em <code>BDSIA202611a.exe</code> → <strong>Executar como administrador</strong>.</p>
-        </li>
-        <li>
-          <span class="step-title">Na janela "Extract" / "7-Zip SFX"</span>
-          <p>
-            <strong>Destination / Destino:</strong> informe a pasta criada no passo 3 (<code>C:\BDSIA\202611a\</code>).<br>
-            Clique em <strong>Unzip</strong> / <strong>Extract</strong> / <strong>OK</strong>.<br>
-            A janela fecha automaticamente ao terminar.
-          </p>
-        </li>
-        <li>
-          <span class="step-title">Verificar conteúdo extraído</span>
-          <p>
-            Abra <code>C:\BDSIA\202611a\</code>. Deve conter dezenas de arquivos:
-          </p>
-          <ul>
-            <li><code>TAB_*.DBF</code>, <code>TAB_*.FPT</code>, <code>TAB_*.CDX</code> (tabelas SIGTAP: procedimentos, valores, etc.)</li>
-            <li><code>CID*.DBF</code>, <code>CBO*.DBF</code>, <code>MUN*.DBF</code>, <code>FIN*.DBF</code>, <code>EQP*.DBF</code>, etc.</li>
-            <li>Arquivos <code>.C</code> (controle de versão/competência)</li>
-            <li><code>LEIAME.txt</code> ou <code>LERNOTAS.TXT</code> (se incluído)</li>
-          </ul>
-          <p class="small"><strong>Se a pasta estiver vazia ou com poucos arquivos → extração falhou → repita.</strong></p>
-        </li>
-        <li>
-          <span class="step-title">Guardar a pasta de extração</span>
-          <p>Mantenha <code>C:\BDSIA\202611a\</code> até confirmar importação bem-sucedida e processamento da competência no SIA. Após isso, pode arquivar/mover para backup.</p>
-        </li>
-      </ol>
-
-      <aside class="callout callout--tip" role="note" aria-label="Dica">
-        <span class="callout__icon" aria-hidden="true">✓</span>
-        <div class="callout__body">
-          <span class="callout__label">Dica</span>
-          <p>
-            O arquivo <code>BDNOTAS.TXT</code> incluído no BDSIA contém o
-            histórico de versões e notas de alteração do DATASUS. Consulte-o
-            para saber o que mudou nesta competência.
-          </p>
-        </div>
-      </aside>
-    </div>
-
-    <footer class="page-footer">
-      <span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span>
-      <span>Uso interno</span>
-      <span class="page-footer__page">Página 4 de 10</span>
-    </footer>
-  </article>
-
-  <!-- =====================================================================
-       PÁGINA 5 — SEÇÃO 6 (IMPORTAÇÃO NO BPA)
-       ===================================================================== -->
-  <article class="page" data-page="5" aria-labelledby="sec-6">
-    <header class="page-header">
-      <div class="page-header__brand">
-        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-        <div class="page-header__org">
-          <strong>SEMUSA</strong>
-          <span>Secretaria Municipal de Saúde</span>
-        </div>
-      </div>
-      <div class="page-header__doc">
-        <strong>Manual BDSIA/SIA-SUS</strong>
-        <span>Seção 6 — Importação no BPA</span>
-      </div>
-    </header>
-
-    <div class="page-main">
-      <h2 class="section-title" id="sec-6">
-        <span class="section-title__number">6</span>
-        Importação no BPA Magnético (passo a passo)
-      </h2>
-      <p class="lead">
-        <strong>Pré-condição:</strong> BPA instalado, Firebird rodando, base aberta, competência 11/2026 configurada.
-      </p>
-
-      <ol class="steps steps--roomy">
-        <li>
-          <span class="step-title">Fechar BPA em todas as estações</span>
-          <p>Verificar Gerenciador de Tarefas → <code>bpamag.exe</code>.</p>
-        </li>
-        <li>
-          <span class="step-title">Abrir BPA na estação que fará a importação</span>
-          <p>Login com usuário administrador/operador com permissão de importação.</p>
-        </li>
-        <li>
-          <span class="step-title">Menu Operação → Importar Tabelas Nacionais do KIT BPA</span>
-          <p>Abre tela "Importar Tabelas Nacionais do KIT BPA".</p>
-        </li>
-        <li>
-          <span class="step-title">Selecionar pasta de extração</span>
-          <p>
-            Clique no botão de pasta / "..." → navegue até <code>C:\BDSIA\202611a\</code> (pasta onde extraiu no passo 6 da extração).<br>
-            <strong>Importante:</strong> aponte para a pasta <strong>raiz da extração</strong>, não para subpastas.
-          </p>
-        </li>
-        <li>
-          <span class="step-title">Clicar em "Importar"</span>
-          <p>
-            Processo inicia: lê arquivos <code>.DBF</code>/<code>.TAB</code>/<code>.C</code>, atualiza tabelas internas do BPA.<br>
-            <strong>Pode levar vários minutos</strong> (barra de progresso / mensagens na tela).<br>
-            <strong>Não feche</strong> nem clique em "Cancelar" durante o processo.
-          </p>
-        </li>
-        <li>
-          <span class="step-title">Aguardar conclusão</span>
-          <p>Mensagem "Importação concluída com sucesso" ou similar → Clique <strong>OK</strong>.</p>
-        </li>
-        <li>
-          <span class="step-title">Verificar versão do KIT no rodapé do BPA</span>
-          <p>Rodapé deve mostrar: <code>202611a</code> (ano/mês/letra do BDSIA importado). Se mostrar versão anterior → importação não aplicou / pasta errada / arquivos incompletos.</p>
-        </li>
-        <li>
-          <span class="step-title">Executar Consistência (obrigatório após importação)</span>
-          <p>Menu <strong>Operação → Consistência</strong> → <strong>Consistir</strong> → aguarde "Consistência Concluída" → <strong>OK</strong>.</p>
-        </li>
-        <li>
-          <span class="step-title">Teste de digitação</span>
-          <p>
-            <code>Ctrl+C</code> (BPA-C) ou <code>Ctrl+I</code> (BPA-I) → Incluir → digite procedimento conhecido → verifique se CBO, valores, CID aparecem corretamente.<br>
-            Se der erro "Procedimento não encontrado" ou valores zerados → reimporte.
-          </p>
-        </li>
-        <li>
-          <span class="step-title">Gerar Backup pós-importação</span>
-          <p>Menu <strong>Operação → Backup/Restauração da Base</strong> → nomear ex.: <code>bpa_pos_bdsia_202611.fbk</code> → <strong>OK</strong>.</p>
-        </li>
-      </ol>
-
-      <aside class="callout callout--warning" role="note" aria-label="Aviso">
-        <span class="callout__icon" aria-hidden="true">!</span>
-        <div class="callout__body">
-          <span class="callout__label">Aviso</span>
-          <p>
-            A importação <strong>não apaga dados de produção</strong>
-            (atendimentos, pacientes), apenas atualiza as tabelas de domínio
-            (procedimentos, CID, CEP, faixas, etc.).
-          </p>
-        </div>
-      </aside>
-    </div>
-
-    <footer class="page-footer">
-      <span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span>
-      <span>Uso interno</span>
-      <span class="page-footer__page">Página 5 de 10</span>
-    </footer>
-  </article>
-
-  <!-- =====================================================================
-       PÁGINA 6 — SEÇÕES 7 E 8
-       ===================================================================== -->
-  <article class="page" data-page="6" aria-labelledby="sec-7">
-    <header class="page-header">
-      <div class="page-header__brand">
-        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-        <div class="page-header__org">
-          <strong>SEMUSA</strong>
-          <span>Secretaria Municipal de Saúde</span>
-        </div>
-      </div>
-      <div class="page-header__doc">
-        <strong>Manual BDSIA/SIA-SUS</strong>
-        <span>Seções 7 e 8</span>
-      </div>
-    </header>
-
-    <div class="page-main">
-      <h2 class="section-title" id="sec-7">
-        <span class="section-title__number">7</span>
-        Importação no SIA (Sistema de Informações Ambulatoriais)
-      </h2>
-      <p class="lead">
-        Conforme <strong>Manual de Instalação SIA/SUS</strong> (DATASUS, 2019/2024)
-        e <strong>Passo a passo instalador SIA</strong> (maio/2024). O SIA
-        processa remessas dos municípios/estados e usa as mesmas tabelas do BDSIA.
-      </p>
-
-      <ol class="steps steps--roomy">
-        <li>
-          <span class="step-title">Fechar SIA</span>
-          <p>Em todas as estações.</p>
-        </li>
-        <li>
-          <span class="step-title">Executar o BDSIA no servidor/estação do SIA</span>
-          <p>Mesmo arquivo <code>BDSIA202611a.exe</code> → Extrair em pasta dedicada (ex.: <code>C:\SIA\BDSIA\202611a\</code>).</p>
-        </li>
-        <li>
-          <span class="step-title">No SIA: acessar rotina de Atualização de Tabelas / Importação do BDSIA</span>
-          <p>
-            Caminho exato depende da versão do SIA instalada (ver manual
-            <code>Passo_a_passo_instalador_SIA.pdf</code> ou
-            <code>Manual-Instalacao-SIA-2019.pdf</code> no FTP DATASUS).<br>
-            Geralmente: Menu <strong>Arquivo / Utilitários → Atualizar Tabelas</strong> → apontar para pasta de extração → <strong>Processar</strong>.
-          </p>
-        </li>
-        <li>
-          <span class="step-title">Aguardar processamento</span>
-          <p>Pode ser mais demorado que no BPA (volume maior de dados).</p>
-        </li>
-        <li>
-          <span class="step-title">Verificar log de importação</span>
-          <p>O SIA gera relatório/log de tabelas atualizadas. Confira se há erros.</p>
-        </li>
-        <li>
-          <span class="step-title">Reprocessar competências afetadas (se orientado pela nota técnica do DATASUS)</span>
-          <p>Ex.: reprocessamento de competências 03/2026 e 04/2026 com versões específicas do SIA e BDSIA correspondentes (conforme informes DATASUS).</p>
-        </li>
-      </ol>
-
-      <p class="small"><strong>Referência oficial:</strong></p>
-      <ul>
-        <li><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Passo_a_passo_instalador_SIA.pdf</code> (20/05/2024, 381 KB)</li>
-        <li><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Manual-Instalacao-SIA-2019.pdf</code> (12/12/2019, 3,5 MB)</li>
-      </ul>
-
-      <h2 class="section-title" id="sec-8">
-        <span class="section-title__number">8</span>
-        Atualização de BDSIA (nova revisão da mesma competência)
-      </h2>
-      <p>
-        O DATASUS pode liberar revisões <code>b</code>, <code>c</code>, <code>d</code>...
-        para a mesma competência (ex.: <code>BDSIA202611b.exe</code>, <code>BDSIA202611c.exe</code>).
-      </p>
-
-      <ol class="steps steps--roomy">
-        <li>
-          <span class="step-title">Baixar a nova revisão</span>
-          <p>Do portal/FTP.</p>
-        </li>
-        <li>
-          <span class="step-title">Validar SHA-256</span>
-          <p>Novo hash — conferir no portal ou calcular após download.</p>
-        </li>
-        <li>
-          <span class="step-title">Extrair em pasta NOVA</span>
-          <p>Ex.: <code>C:\BDSIA\202611b\</code> — <strong>não sobrescreva</strong> a pasta da revisão anterior até confirmar.</p>
-        </li>
-        <li>
-          <span class="step-title">Importar no BPA/SIA</span>
-          <p>Apontando para a <strong>nova pasta</strong>.</p>
-        </li>
-        <li>
-          <span class="step-title">Consistir base (BPA) / Verificar log (SIA)</span>
-        </li>
-        <li>
-          <span class="step-title">Testar digitação / processamento</span>
-        </li>
-        <li>
-          <span class="step-title">Se OK: arquivar pasta anterior. Se falhar: reimportar a anterior e acionar suporte.</span>
-        </li>
-      </ol>
-    </div>
-
-    <footer class="page-footer">
-      <span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span>
-      <span>Uso interno</span>
-      <span class="page-footer__page">Página 6 de 10</span>
-    </footer>
-  </article>
-
-  <!-- =====================================================================
-       PÁGINA 7 — SEÇÃO 9 (VALIDAÇÃO)
-       ===================================================================== -->
-  <article class="page" data-page="7" aria-labelledby="sec-9">
-    <header class="page-header">
-      <div class="page-header__brand">
-        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-        <div class="page-header__org">
-          <strong>SEMUSA</strong>
-          <span>Secretaria Municipal de Saúde</span>
-        </div>
-      </div>
-      <div class="page-header__doc">
-        <strong>Manual BDSIA/SIA-SUS</strong>
-        <span>Seção 9 — Validação pós-importação</span>
-      </div>
-    </header>
-
-    <div class="page-main">
-      <h2 class="section-title" id="sec-9">
-        <span class="section-title__number">9</span>
-        Validação pós-importação
-      </h2>
-
-      <table class="table">
-        <caption>Pontos de validação obrigatórios</caption>
-        <thead>
-          <tr>
-            <th scope="col">#</th>
-            <th scope="col">Verificação</th>
-            <th scope="col">Como testar</th>
-            <th scope="col">Critério de aceite</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>Rodapé do BPA atualizado</td>
-            <td>Abrir BPA → rodapé</td>
-            <td>Mostra <code>202611a</code> (ou revisão importada)</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>Procedimentos carregados</td>
-            <td><code>Ctrl+C</code> → Incluir → digite código de procedimento da competência</td>
-            <td>Descrição, CBO, valor, financiamento aparecem</td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>CID-10 atualizado</td>
-            <td><code>Ctrl+I</code> → aba Procedimento → campo CID → F1</td>
-            <td>Tabela CID abre com códigos vigentes</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>CBO atualizado</td>
-            <td>Campo CBO → F1</td>
-            <td>Lista CBOs vigentes</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>Municípios/UF</td>
-            <td>Cadastro paciente → CEP → preenche município</td>
-            <td>Municípios corretos (incluindo novos)</td>
-          </tr>
-          <tr>
-            <td>6</td>
-            <td>Financiamento (PAB/MAC/FAEC)</td>
-            <td>Digitação → campo financiamento</td>
-            <td>Opções corretas para procedimentos</td>
-          </tr>
-          <tr>
-            <td>7</td>
-            <td>Equipes (se importado)</td>
-            <td>Menu Operação → Importar Equipe → BPA-I → campo Equipe</td>
-            <td>Equipes do CNES listadas</td>
-          </tr>
-          <tr>
-            <td>8</td>
-            <td>Consistência sem erros</td>
-            <td>Operação → Consistência → Consistir</td>
-            <td>"Consistência Concluída"</td>
-          </tr>
-          <tr>
-            <td>9</td>
-            <td>Backup gerado</td>
-            <td>Operação → Backup → arquivo <code>.fbk</code></td>
-            <td>Arquivo criado com tamanho > 0</td>
-          </tr>
-          <tr>
-            <td>10</td>
-            <td>Exportação teste</td>
-            <td>Exportação → gerar remessa teste</td>
-            <td>Arquivo gerado sem erros de tabela</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p class="small"><strong>✅ Assinatura de validação:</strong> Técnico responsável ___________________ Data ____/____/_______</p>
-    </div>
-
-    <footer class="page-footer">
-      <span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span>
-      <span>Uso interno</span>
-      <span class="page-footer__page">Página 7 de 10</span>
-    </footer>
-  </article>
-
-  <!-- =====================================================================
-       PÁGINA 8 — SEÇÕES 10 E 11
-       ===================================================================== -->
-  <article class="page" data-page="8" aria-labelledby="sec-10">
-    <header class="page-header">
-      <div class="page-header__brand">
-        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-        <div class="page-header__org">
-          <strong>SEMUSA</strong>
-          <span>Secretaria Municipal de Saúde</span>
-        </div>
-      </div>
-      <div class="page-header__doc">
-        <strong>Manual BDSIA/SIA-SUS</strong>
-        <span>Seções 10 e 11</span>
-      </div>
-    </header>
-
-    <div class="page-main">
-      <h2 class="section-title" id="sec-10">
-        <span class="section-title__number">10</span>
-        Como reverter (rollback)
-      </h2>
-
-      <table class="table">
-        <caption>Procedimentos de rollback por cenário</caption>
-        <thead>
-          <tr>
-            <th scope="col">Cenário</th>
-            <th scope="col">Procedimento</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Importação travou / erro crítico</strong></td>
-            <td>1. Fechar BPA/SIA à força (Gerenciador de Tarefas).<br>2. Restaurar base de dados do <strong>backup pré-importação</strong> (<code>.fbk</code> via <code>gbak -c</code> ou BPA <code>Operação → Restauração</code>).<br>3. Reabrir BPA/SIA → validar.</td>
-          </tr>
-          <tr>
-            <td><strong>Tabelas incorretas / valores zerados após importação</strong></td>
-            <td>1. Restaurar base do backup pré-importação.<br>2. Reextrair BDSIA (confira pasta/arquivos).<br>3. Reimportar.<br>4. Se persistir: acionar suporte DATASUS — pode ser BDSIA com defeito (revisão posterior corrigirá).</td>
-          </tr>
-          <tr>
-            <td><strong>Importou BDSIA de competência errada</strong></td>
-            <td>1. Restaurar base do backup pré-importação.<br>2. Corrigir competência no BPA (<code>Operação → Alterar Competência</code>).<br>3. Importar BDSIA correto.</td>
-          </tr>
-          <tr>
-            <td><strong>SIA: reprocessamento necessário</strong></td>
-            <td>Seguir orientação de nota técnica DATASUS (ex.: usar versão específica do SIA + BDSIA específico para reprocessar competências passadas). <strong>Não faça por conta própria.</strong></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <aside class="callout callout--danger" role="note" aria-label="Atenção">
-        <span class="callout__icon" aria-hidden="true">!</span>
-        <div class="callout__body">
-          <span class="callout__label">Atenção</span>
-          <p>
-            <strong>Rollback de base APAGA dados digitados após o backup.</strong>
-            Só execute se houver backup válido. Registre o que será perdido.
-          </p>
-        </div>
-      </aside>
-
-      <h2 class="section-title" id="sec-11">
-        <span class="section-title__number">11</span>
-        Solução de problemas
-      </h2>
-
-      <table class="table">
-        <caption>Tabela sintoma / causa provável / ação recomendada</caption>
-        <thead>
-          <tr>
-            <th scope="col">Sintoma</th>
-            <th scope="col">Causa provável</th>
-            <th scope="col">Ação recomendada</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>BDSIA executa mas pasta de extração fica vazia</td>
-            <td>Antivírus bloqueou extração / download corrompido / não é Admin</td>
-            <td>1. Desativar AV temporário / adicionar exceção. 2. Rebaixar + conferir SHA-256. 3. Executar como Administrador.</td>
-          </tr>
-          <tr>
-            <td>"Arquivo não encontrado" / "Pasta inválida" na importação BPA</td>
-            <td>Apontou para pasta errada / extração incompleta / arquivos com atributo somente leitura</td>
-            <td>1. Verificar se pasta tem arquivos <code>.DBF</code>, <code>.TAB</code>, <code>.C</code>. 2. Remover atributo "Somente leitura" (<code>attrib -r /s /d</code>). 3. Reextrair em pasta nova.</td>
-          </tr>
-          <tr>
-            <td>Importação no BPA roda mas rodapé não atualiza (continua versão antiga)</td>
-            <td>Importou pasta errada / BDSIA de outra competência / base não foi atualizada (erro silencioso)</td>
-            <td>1. Verificar log/mensagens durante importação. 2. <code>Operação → Consistência</code>. 3. Reimportar conferindo pasta. 4. Se persistir: restaurar backup + reimportar.</td>
-          </tr>
-          <tr>
-            <td>Erro "Procedimento não encontrado" para códigos novos</td>
-            <td>BDSIA não importado / competência errada / BPA não reiniciou após importação</td>
-            <td>1. Fechar e reabrir BPA. 2. Verificar rodapé = competência do BDSIA. 3. Reimportar.</td>
-          </tr>
-          <tr>
-            <td>Valores de procedimento zerados / financiamento errado</td>
-            <td>Tabela de valores (<code>TAB_VALORES</code> / <code>TAB_FINANC</code>) não importou / BDSIA incompleto</td>
-            <td>1. Verificar se arquivos <code>VAL*.DBF</code>, <code>FIN*.DBF</code> existem na pasta extraída. 2. Reextrair + reimportar. 3. Verificar nota técnica DATASUS para a competência.</td>
-          </tr>
-          <tr>
-            <td>SIA: erro ao processar remessa após BDSIA</td>
-            <td>Competência do SIA difere do BDSIA / versão do SIA incompatível / tabelas não importadas no SIA</td>
-            <td>1. Verificar versão do SIA (rodapé) vs. nota técnica. 2. Reimportar BDSIA no SIA. 3. Reprocessar conforme orientação DATASUS.</td>
-          </tr>
-          <tr>
-            <td>"Versão mínima do SIA não atendida"</td>
-            <td>SIA desatualizado / BDSIA de competência futura / configuração de competência errada</td>
-            <td>1. Atualizar SIA (<code>SIA0610.exe</code> ou versão vigente no FTP). 2. Ajustar competência. 3. Importar BDSIA correto.</td>
-          </tr>
-          <tr>
-            <td>Lentidão extrema na importação</td>
-            <td>Disco lento (HDD) / base grande / Firebird mal configurado / índices fragmentados</td>
-            <td>1. Backup + Restore (<code>gbak -b</code> + <code>gbak -c</code>) antes de importar. 2. <code>firebird.conf</code>: <code>DefaultDbCachePages = 8192</code> (ajustar p/ RAM). 3. SSD recomendado para servidor.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <footer class="page-footer">
-      <span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span>
-      <span>Uso interno</span>
-      <span class="page-footer__page">Página 8 de 10</span>
-    </footer>
-  </article>
-
-  <!-- =====================================================================
-       PÁGINA 9 — SEÇÃO 12 (CHECKLIST FINAL)
-       ===================================================================== -->
-  <article class="page" data-page="9" aria-labelledby="sec-12">
-    <header class="page-header">
-      <div class="page-header__brand">
-        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-        <div class="page-header__org">
-          <strong>SEMUSA</strong>
-          <span>Secretaria Municipal de Saúde</span>
-        </div>
-      </div>
-      <div class="page-header__doc">
-        <strong>Manual BDSIA/SIA-SUS</strong>
-        <span>Seção 12 — Checklist final</span>
-      </div>
-    </header>
-
-    <div class="page-main">
-      <h2 class="section-title" id="sec-12">
-        <span class="section-title__number">12</span>
-        Checklist final
-      </h2>
-
-      <h3 class="subsection-title" id="sec-12-1">12.1 Extração</h3>
-      <ul class="checklist" aria-label="Checklist extração">
-        <li><span class="check-box" aria-hidden="true"></span><span><code>BDSIA202611a.exe</code> baixado do portal/FTP oficial</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>SHA-256 conferido: <code class="mono">32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2</code></span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Extraído como Administrador em pasta dedicada (ex.: <code>C:\BDSIA\202611a\</code>)</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Pasta contém dezenas de arquivos <code>.DBF</code>, <code>.TAB</code>, <code>.C</code>, etc.</span></li>
-      </ul>
-
-      <h3 class="subsection-title" id="sec-12-2">12.2 Importação no BPA</h3>
-      <ul class="checklist" aria-label="Checklist importação BPA">
-        <li><span class="check-box" aria-hidden="true"></span><span>Backup da base <strong>antes</strong> (<code>.fbk</code> + cópia pasta)</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>BPA fechado em todas as estações</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Competência 11/2026 configurada no BPA</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Menu Operação → Importar Tabelas Nacionais → pasta de extração → Importar</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Aguardou conclusão sem cancelar</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Rodapé atualizado para <code>202611a</code></span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Consistência executada (Operação → Consistência)</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Teste de digitação BPA-C e BPA-I OK</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Backup <strong>após</strong> importação gerado</span></li>
-      </ul>
-
-      <h3 class="subsection-title" id="sec-12-3">12.3 Importação no SIA (se aplicável)</h3>
-      <ul class="checklist" aria-label="Checklist importação SIA">
-        <li><span class="check-box" aria-hidden="true"></span><span>SIA fechado</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>BDSIA extraído no servidor/estação do SIA</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Rotina de atualização de tabelas do SIA executada apontando para pasta</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Log de importação verificado (sem erros críticos)</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Reprocessamento de competências (se orientado por nota técnica)</span></li>
-      </ul>
-
-      <h3 class="subsection-title" id="sec-12-4">12.4 Documentação</h3>
-      <ul class="checklist" aria-label="Checklist documentação">
-        <li><span class="check-box" aria-hidden="true"></span><span>Data, hash, revisão, responsável registrados em planilha de controle</span></li>
-        <li><span class="check-box" aria-hidden="true"></span><span>Pasta de extração arquivada (manter até encerramento da competência no SIA)</span></li>
-      </ul>
-
-      <aside class="callout callout--info" role="note" aria-label="Nota sobre o checklist">
-        <span class="callout__icon" aria-hidden="true">i</span>
-        <div class="callout__body">
-          <span class="callout__label">Nota</span>
-          <p>
-            O checklist pode ser impresso e assinado. Em caso de item não
-            aplicável, registre a justificativa no campo de observações.
-          </p>
-        </div>
-      </aside>
-    </div>
-
-    <footer class="page-footer">
-      <span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span>
-      <span>Uso interno</span>
-      <span class="page-footer__page">Página 9 de 10</span>
-    </footer>
-  </article>
-
-  <!-- =====================================================================
-       PÁGINA 10 — SEÇÃO 13 (SUPORTE)
-       ===================================================================== -->
-  <article class="page" data-page="10" aria-labelledby="sec-13">
-    <header class="page-header">
-      <div class="page-header__brand">
-        <img class="page-header__logo" src="../../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho">
-        <div class="page-header__org">
-          <strong>SEMUSA</strong>
-          <span>Secretaria Municipal de Saúde</span>
-        </div>
-      </div>
-      <div class="page-header__doc">
-        <strong>Manual BDSIA/SIA-SUS</strong>
-        <span>Seção 13 — Suporte</span>
-      </div>
-    </header>
-
-    <div class="page-main">
-      <h2 class="section-title" id="sec-13">
-        <span class="section-title__number">13</span>
-        Suporte
-      </h2>
-
-      <table class="table">
-        <caption>Canais de suporte</caption>
-        <thead>
-          <tr>
-            <th scope="col">Canal</th>
-            <th scope="col">Detalhes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Portal do SIA (oficial)</strong></td>
-            <td><a href="https://sia.datasus.gov.br" target="_blank" rel="noopener">sia.datasus.gov.br</a> → Versões → SIA → BDSIA / Documentos</td>
-          </tr>
-          <tr>
-            <td><strong>FTP DATASUS (arquivos oficiais)</strong></td>
-            <td><code>ftp://arpoador.datasus.gov.br/siasus/sia/</code> — lista histórica completa de BDSIA</td>
-          </tr>
-          <tr>
-            <td><strong>Manual Instalação SIA 2019 (PDF)</strong></td>
-            <td><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Manual-Instalacao-SIA-2019.pdf</code></td>
-          </tr>
-          <tr>
-            <td><strong>Passo a passo Instalador SIA (PDF, 2024)</strong></td>
-            <td><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Passo_a_passo_instalador_SIA.pdf</code></td>
-          </tr>
-          <tr>
-            <td><strong>Manual Operacional SIA v2 (PDF)</strong></td>
-            <td><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Manual_Operacional_SIA_v2.pdf</code></td>
-          </tr>
-          <tr>
-            <td><strong>Wiki DATASUS / Portal SIA</strong></td>
-            <td><a href="https://wiki.saude.gov.br/sia/index.php/Portal_do_SIA" target="_blank" rel="noopener">wiki.saude.gov.br/sia/index.php/Portal_do_SIA</a></td>
-          </tr>
-          <tr>
-            <td><strong>Suporte SEMUSA (interno)</strong></td>
-            <td>Ramal / e-mail / sistema de chamados — <strong>registre número do chamado</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Notas técnicas / Informes DATASUS</strong></td>
-            <td>Acompanhar <code>cnes2.datasus.gov.br</code> e comunicados no Portal SIA para reprocessamentos/versões mínimas</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <aside class="callout callout--tip" role="note" aria-label="Dica">
-        <span class="callout__icon" aria-hidden="true">✓</span>
-        <div class="callout__body">
-          <span class="callout__label">Dica</span>
-          <p>
-            <strong>Antes de abrir chamado:</strong> tenha — competência, revisão do BDSIA (a/b/c...), hash do arquivo, versão do BPA/SIA, versão do Firebird, print do erro, log de importação, backup disponível (sim/não).
-          </p>
-        </div>
-      </aside>
-
-      <h3 class="subsection-title" id="sec-13-1">13.1 Histórico de versões deste manual</h3>
-      <table class="table">
-        <caption>Controle de versões do documento</caption>
-        <thead>
-          <tr>
-            <th scope="col">Versão</th>
-            <th scope="col">Data</th>
-            <th scope="col">Autor</th>
-            <th scope="col">Alteração</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1.0</td>
-            <td>08/12/2026</td>
-            <td>SEMUSA — Suporte BPA</td>
-            <td>Criação inicial baseada em fontes oficiais DATASUS (Portal SIA, FTP, manuais PDF, wiki).</td>
-          </tr>
-          <tr>
-            <td>—</td>
-            <td>—</td>
-            <td>[Preencher]</td>
-            <td>[Preencher na próxima revisão]</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <footer class="page-footer">
-      <span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span>
-      <span>Uso interno</span>
-      <span class="page-footer__page">Página 10 de 10</span>
-    </footer>
-  </article>
-
-</body>
-</html>
+        <dl class="cover__meta"><div class="cover__meta-item"><dt>Código</dt><dd>MAN-BDSIA202611a-001</dd></div><div class="cover__meta-item"><dt>Versão</dt><dd>1.0</dd></div><div class="cover__meta-item"><dt>Emissão</dt><dd>08/12/2026</dd></div><div class="cover__meta-item"><dt>Páginas</dt><dd>10</dd></div></dl>
+        <footer class="cover__footer"><span>Secretaria Municipal de Saúde • Prefeitura de Porto Velho</span><span class="cover__page">Página 1 de 10</span></footer>
+      </div></div></article>
+
+  <!-- PÁGINA 2 — FICHA TÉCNICA E SUMÁRIO -->
+  <article class="page" data-page="2" aria-labelledby="titulo-ficha"><header class="page-header"><div class="page-header__brand"><img class="page-header__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho"><div class="page-header__org"><strong>SEMUSA</strong><span>Secretaria Municipal de Saúde</span></div></div><div class="page-header__doc"><strong>Manual BDSIA/SIA-SUS</strong><span>Ficha técnica e sumário</span></div></header><div class="page-main"><h2 class="page-title" id="titulo-ficha">Ficha técnica</h2><p class="lead">Identificação e controle do documento.</p><table class="table table--meta"><caption>Dados de controle e identificação do documento</caption><tbody>
+    <tr><th scope="row">Documento</th><td>Manual de Instalação e Atualização — BDSIA/SIA-SUS (BDSIA202611a.exe)</td></tr>
+    <tr><th scope="row">Código</th><td>MAN-BDSIA202611a-001</td></tr><tr><th scope="row">Versão do manual</th><td>1.0</td></tr><tr><th scope="row">Emissão</th><td>08/12/2026</td></tr>
+    <tr><th scope="row">Órgão responsável</th><td>Secretaria Municipal de Saúde de Porto Velho — SEMUSA</td></tr>
+    <tr><th scope="row">Unidade técnica</th><td>Coordenação de Tecnologia da Informação — SEMUSA</td></tr>
+    <tr><th scope="row">Público-alvo</th><td>Técnicos de TI, analistas de faturamento, operadores BPA/SIA, gestores de TI</td></tr>
+    <tr><th scope="row">Classificação</th><td>Uso interno</td></tr>
+    <tr><th scope="row">Arquivo BDSIA</th><td>BDSIA202611a.exe (10.199.349 bytes ~9,7 MB)</td></tr>
+    <tr><th scope="row">SHA-256</th><td><code class="mono">32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2</code></td></tr>
+    <tr><th scope="row">Data no portal DATASUS</th><td>12/11/2026</td></tr><tr><th scope="row">Nomenclatura</th><td>BDSIA + AAAA + MM + L (ex.: BDSIA202611a)</td></tr>
+    <tr><th scope="row">Tipo de arquivo</th><td>Autoextrator 7-Zip SFX (Console) — v4.58 beta</td></tr>
+    <tr><th scope="row">Conteúdo típico</th><td>Arquivos .DBF, .TAB, .C, .IDX, .FPT — tabelas SIGTAP, valores, CID, CBO, municípios, financiamento, equipes, etc.</td></tr>
+    <tr><th scope="row">Fonte oficial</th><td><a href="https://sia.datasus.gov.br/versao/listar_ftp_sia.php" target="_blank" rel="noopener">sia.datasus.gov.br/versao/listar_ftp_sia.php</a> · FTP: <code>ftp://arpoador.datasus.gov.br/siasus/sia/</code></td></tr>
+    <tr><th scope="row">Contato</th><td>gecav.semusa@portovelho.ro.gov.br</td></tr><tr><th scope="row">Elaboração</th><td>Equipe técnica SEMUSA</td></tr><tr><th scope="row">Revisão e aprovação</th><td>A definir</td></tr></tbody></table>
+    <h2 class="page-title" id="titulo-sumario">Sumário</h2><nav aria-label="Sumário do documento"><ol class="toc">
+      <li><a href="#sec-1"><span class="toc__title">1. Sobre este manual</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">3</span></a></li>
+      <li><a href="#sec-2"><span class="toc__title">2. Identificação do arquivo</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">3</span></a></li>
+      <li><a href="#sec-3"><span class="toc__title">3. Antes de começar</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">4</span></a></li>
+      <li><a href="#sec-4"><span class="toc__title">4. Segurança e backup</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">4</span></a></li>
+      <li><a href="#sec-5"><span class="toc__title">5. Extração do BDSIA</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">5</span></a></li>
+      <li><a href="#sec-6"><span class="toc__title">6. Importação no BPA</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">6</span></a></li>
+      <li><a href="#sec-7"><span class="toc__title">7. Importação no SIA</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">7</span></a></li>
+      <li><a href="#sec-8"><span class="toc__title">8. Atualização de BDSIA</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">8</span></a></li>
+      <li><a href="#sec-9"><span class="toc__title">9. Validação pós-importação</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">8</span></a></li>
+      <li><a href="#sec-10"><span class="toc__title">10. Como reverter</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">9</span></a></li>
+      <li><a href="#sec-11"><span class="toc__title">11. Solução de problemas</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">9</span></a></li>
+      <li><a href="#sec-12"><span class="toc__title">12. Checklist final</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">10</span></a></li>
+      <li><a href="#sec-13"><span class="toc__title">13. Suporte</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__page">10</span></a></li></ol></nav>
+      <aside class="callout callout--info" role="note" aria-label="Nota importante"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><span class="callout__label">Nota</span><p>O BDSIA <strong>não é um sistema executável</strong>; é um conjunto de arquivos de dados que devem ser <strong>extraídos</strong> e depois <strong>importados</strong> no BPA Magnético e/ou no SIA. O arquivo <strong>não possui assinatura digital</strong>; confira o SHA-256 antes de executar.</p></div></aside></div><footer class="page-footer"><span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span><span>Uso interno</span><span class="page-footer__page">Página 2 de 10</span></footer></article>
+
+  <!-- PÁGINA 3 — SEÇÕES 1 E 2 -->
+  <article class="page" data-page="3" aria-labelledby="sec-1"><header class="page-header"><div class="page-header__brand"><img class="page-header__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho"><div class="page-header__org"><strong>SEMUSA</strong><span>Secretaria Municipal de Saúde</span></div></div><div class="page-header__doc"><strong>Manual BDSIA/SIA-SUS</strong><span>Seções 1 e 2</span></div></header><div class="page-main"><h2 class="section-title" id="sec-1"><span class="section-title__number">1</span>Sobre este manual</h2><p>Este documento descreve os procedimentos para <strong>extração e aplicação das tabelas nacionais do SIA/SUS</strong> contidas no arquivo <strong>BDSIA202611a.exe</strong>, distribuído oficialmente pelo Ministério da Saúde/DATASUS via Portal do SIA (<a href="https://sia.datasus.gov.br" target="_blank" rel="noopener">sia.datasus.gov.br</a>).</p><p>O <strong>BDSIA</strong> (Base de Dados do SIA) é o pacote mensal de tabelas atualizadas — procedimentos do SIGTAP, valores, financiamentos, CID, CBO, municípios, complexidade, tipo de financiamento, etnia, caráter de atendimento, equipes, entre outros. Ele <strong>não é um sistema executável</strong>; é um conjunto de arquivos de dados que devem ser <strong>extraídos</strong> e depois <strong>importados</strong> no BPA Magnético e/ou no SIA (Sistema de Informações Ambulatoriais).</p><p>Público-alvo: técnicos de TI, analistas de faturamento, operadores de BPA/SIA, gestores de TI de secretarias municipais/estaduais.</p><aside class="callout callout--danger" role="note" aria-label="Alerta de segurança"><span class="callout__icon" aria-hidden="true">!</span><div class="callout__body"><span class="callout__label">Alerta de segurança</span><p>Os binários do DATASUS <strong>não são assinados digitalmente</strong>. Antes de executar:<ol><li>Confira a origem (deve ser <code>ftp://arpoador.datasus.gov.br/siasus/sia/</code> ou <code>https://sia.datasus.gov.br</code>).</li><li>Verifique o <strong>SHA-256</strong> do arquivo contra o valor conhecido.</li><li>Execute como <strong>Administrador</strong> apenas após validação.</li><li>O BDSIA é um <strong>autoextrator 7-Zip SFX (Console, versão do recurso 4.58 beta)</strong> — comportamento padrão de extrator 7-Zip.</li></ol></p></div></aside>
+      <h2 class="section-title" id="sec-2"><span class="section-title__number">2</span>Identificação do arquivo</h2>
+      <table class="table table--meta"><caption>Identificação do BDSIA202611a.exe</caption><tbody>
+        <tr><th scope="row">Nome do arquivo</th><td><code>BDSIA202611a.exe</code></td></tr>
+        <tr><th scope="row">Descrição</th><td>Pacote de tabelas SIA/SUS — competência 11/2026, revisão "a"</td></tr>
+        <tr><th scope="row">Tamanho confirmado</th><td>10.199.349 bytes (~9,7 MB)</td></tr>
+        <tr><th scope="row">SHA-256</th><td><code class="mono">32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2</code></td></tr>
+        <tr><th scope="row">Data no portal DATASUS</th><td>12/11/2026</td></tr>
+        <tr><th scope="row">Nomenclatura</th><td><code>BDSIA</code> + <code>AAAA</code> (ano) + <code>MM</code> (mês competência) + <code>L</code> (letra de revisão: a, b, c...)</td></tr>
+        <tr><th scope="row">Tipo de arquivo</th><td>Autoextrator 7-Zip SFX (Console) — versão do recurso 4.58 beta</td></tr>
+        <tr><th scope="row">Conteúdo típico</th><td>Arquivos .DBF, .TAB, .C, .IDX, .FPT, layouts, dicionários — tabelas SIGTAP, valores, CID, CBO, municípios, financiamento, equipes, etc.</td></tr>
+        <tr><th scope="row">Fonte oficial</th><td><a href="https://sia.datasus.gov.br/versao/listar_ftp_sia.php" target="_blank" rel="noopener">sia.datasus.gov.br/versao/listar_ftp_sia.php</a> · FTP: <code>ftp://arpoador.datasus.gov.br/siasus/sia/BDSIA202611a.exe</code></td></tr></tbody></table>
+        <p class="small"><strong>Importante:</strong> O BDSIA <strong>não instala programa</strong>. Ele apenas <strong>descompacta arquivos de tabela</strong> em uma pasta. A "instalação" efetiva ocorre quando esses arquivos são <strong>importados</strong> no BPA (Menu Operação → Importar Tabelas Nacionais do KIT BPA) ou no SIA (conforme manual do SIA).</p>
+      <aside class="callout callout--danger" role="note" aria-label="Alerta de segurança"><span class="callout__icon" aria-hidden="true">!</span><div class="callout__body"><span class="callout__label">Alerta de segurança</span><p>Os binários do DATASUS <strong>não são assinados digitalmente</strong>. Antes de executar: 1. Confira a origem (deve ser <code>ftp://arpoador.datasus.gov.br/siasus/sia/</code> ou <code>https://sia.datasus.gov.br</code>). 2. Verifique o <strong>SHA-256</strong> do arquivo contra o valor conhecido. 3. Execute como <strong>Administrador</strong> apenas após validação. 4. O BDSIA é um <strong>autoextrator 7-Zip SFX (Console, versão do recurso 4.58 beta)</strong> — comportamento padrão de extrator 7-Zip.</p></div></aside></div><footer class="page-footer"><span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span><span>Uso interno</span><span class="page-footer__page">Página 3 de 10</span></footer></article>
+
+  <!-- PÁGINA 4 — SEÇÕES 3 E 4 -->
+  <article class="page" data-page="4" aria-labelledby="sec-3"><header class="page-header"><div class="page-header__brand"><img class="page-header__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho"><div class="page-header__org"><strong>SEMUSA</strong><span>Secretaria Municipal de Saúde</span></div></div><div class="page-header__doc"><strong>Manual BDSIA/SIA-SUS</strong><span>Seções 3 e 4</span></div></header><div class="page-main"><h2 class="section-title" id="sec-3"><span class="section-title__number">3</span>Antes de começar</h2><h3 class="subsection-title" id="sec-3-1">3.1 Pré-requisitos</h3><table class="table"><caption>Pré-requisitos para extração e importação do BDSIA</caption><thead><tr><th scope="col">Requisito</th><th scope="col">Detalhes</th></tr></thead><tbody>
+    <tr><td>BPA Magnético instalado</td><td>Versão compatível (ver rodapé do BPA: versão do sistema + versão do KIT).</td></tr>
+    <tr><td>Ou SIA instalado</td><td>Conforme manual de instalação do SIA/SUS.</td></tr>
+    <tr><td>Firebird rodando</td><td>Necessário para importação no BPA (base de dados ativa).</td></tr>
+    <tr><td>Espaço em disco</td><td>~50–100 MB livres para extração temporária + espaço na base.</td></tr>
+    <tr><td>Permissões</td><td>Usuário com direitos de <strong>Administrador</strong> para extrair; usuário operador do BPA/SIA para importar.</td></tr>
+    <tr><td>Competência correta</td><td>O BDSIA <strong>deve corresponder</strong> à competência de apresentação configurada no BPA/SIA (Menu Operação → Alterar Competência).</td></tr></tbody></table>
+    <h3 class="subsection-title" id="sec-3-2">3.2 Janela de manutenção</h3><ul class="checklist" aria-label="Janela de manutenção"><li><span class="check-box" aria-hidden="true"></span><span><strong>Horário:</strong> preferencialmente antes da importação mensal de rotina (início do mês subsequente à competência).</span></li><li><span class="check-box" aria-hidden="true"></span><span><strong>Duração:</strong> extração 1–2 min; importação no BPA 2–10 min (depende do hardware/base).</span></li><li><span class="check-box" aria-hidden="true"></span><span><strong>Comunicação:</strong> avisar operadores que a importação travará o BPA temporariamente.</span></li></ul>
+      <h2 class="section-title" id="sec-4"><span class="section-title__number">4</span>Segurança e backup</h2><h3 class="subsection-title" id="sec-4-1">4.1 Checklist pré-extração/importação</h3><ul class="checklist" aria-label="Checklist pré-extração/importação"><li><span class="check-box" aria-hidden="true"></span><span><strong>Backup da base de dados atual</strong> (BPA: <code>Operação → Backup/Restauração da Base</code> → arquivo <code>.fbk</code> com competência no nome; SIA: conforme manual do SIA).</span></li><li><span class="check-box" aria-hidden="true"></span><span><strong>Backup da pasta de instalação do BPA/SIA</strong> (cópia completa).</span></li><li><span class="check-box" aria-hidden="true"></span><span><strong>Confirmar SHA-256</strong> do <code>BDSIA202611a.exe</code> (ver seção "Identificação do arquivo").</span></li><li><span class="check-box" aria-hidden="true"></span><span><strong>Fechar BPA/SIA</strong> em todas as estações durante a importação.</span></li><li><span class="check-box" aria-hidden="true"></span><span><strong>Verificar competência</strong> configurada no BPA/SIA (deve ser 11/2026 para este BDSIA).</span></li></ul>
+      <aside class="callout callout--danger" role="note" aria-label="Atenção"><span class="callout__icon" aria-hidden="true">!</span><div class="callout__body"><span class="callout__label">Atenção</span><p><strong>NUNCA</strong> importe tabelas com usuários logados no sistema. Risco de inconsistência de dicionário de dados e corrupção de índices.</p></div></aside></div><footer class="page-footer"><span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span><span>Uso interno</span><span class="page-footer__page">Página 4 de 10</span></footer></article>
+
+  <!-- PÁGINA 5 — SEÇÃO 5 -->
+  <article class="page" data-page="5" aria-labelledby="sec-5"><header class="page-header"><div class="page-header__brand"><img class="page-header__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho"><div class="page-header__org"><strong>SEMUSA</strong><span>Secretaria Municipal de Saúde</span></div></div><div class="page-header__doc"><strong>Manual BDSIA/SIA-SUS</strong><span>Seção 5 — Extração do BDSIA</span></div></header><div class="page-main"><h2 class="section-title" id="sec-5"><span class="section-title__number">5</span>Extração do BDSIA (passo a passo)</h2><p class="lead">O BDSIA é um <strong>autoextrator 7-Zip SFX</strong>. Ao executar, abre janela de extração padrão do 7-Zip.</p><ol class="steps steps--roomy">
+    <li><span class="step-title">Baixar o arquivo oficial</span><p>Acesse <a href="https://sia.datasus.gov.br/versao/listar_ftp_sia.php" target="_blank" rel="noopener">sia.datasus.gov.br/versao/listar_ftp_sia.php</a> → localize <code>BDSIA202611a.exe</code> (12/11/2026, 9,7 MB) → salve em pasta conhecida (ex.: <code>C:\Instaladores\BDSIA\</code>).</p></li>
+    <li><span class="step-title">Validar integridade</span><pre class="mono"><code>Get-FileHash -Algorithm SHA256 "C:\Instaladores\BDSIA\BDSIA202611a.exe"\n# Esperado: 32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2</code></pre></li>
+    <li><span class="step-title">Criar pasta de extração dedicada</span><p>Ex.: <code>C:\BDSIA\202611a\</code> — <strong>não</strong> extraia dentro da pasta do BPA/SIA. Use pasta limpa por competência.</p></li>
+    <li><span class="step-title">Executar o BDSIA como Administrador</span><p>Botão direito em <code>BDSIA202611a.exe</code> → <strong>Executar como administrador</strong>.</p></li>
+    <li><span class="step-title">Na janela "Extract" / "7-Zip SFX"</span><p><strong>Destination / Destino:</strong> informe a pasta criada no passo 3 (<code>C:\BDSIA\202611a\</code>).<br>Clique em <strong>Unzip</strong> / <strong>Extract</strong> / <strong>OK</strong>.<br>A janela fecha automaticamente ao terminar.</p></li>
+    <li><span class="step-title">Verificar conteúdo extraído</span><p>Abra <code>C:\BDSIA\202611a\</code>. Deve conter dezenas de arquivos:<br>• <code>TAB_*.DBF</code>, <code>TAB_*.FPT</code>, <code>TAB_*.CDX</code> (tabelas SIGTAP: procedimentos, valores, etc.)<br>• <code>CID*.DBF</code>, <code>CBO*.DBF</code>, <code>MUN*.DBF</code>, <code>FIN*.DBF</code>, <code>EQP*.DBF</code>, etc.<br>• Arquivos <code>.C</code> (controle de versão/competência)<br>• <code>LEIAME.txt</code> ou <code>LERNOTAS.TXT</code> (se incluído)<br><strong>Se a pasta estiver vazia ou com poucos arquivos → extração falhou → repita.</strong></p></li>
+    <li><span class="step-title">Guardar a pasta de extração</span><p>Mantenha <code>C:\BDSIA\202611a\</code> até confirmar importação bem-sucedida e processamento da competência no SIA. Após isso, pode arquivar/mover para backup.</p></li></ol>
+    <aside class="callout callout--tip" role="note" aria-label="Dica"><span class="callout__icon" aria-hidden="true">✓</span><div class="callout__body"><span class="callout__label">Dica</span><p>O arquivo <code>BDNOTAS.TXT</code> incluído no BDSIA contém o histórico de versões e notas de alteração do DATASUS. Consulte-o para saber o que mudou nesta competência.</p></div></aside></div><footer class="page-footer"><span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span><span>Uso interno</span><span class="page-footer__page">Página 5 de 10</span></footer></article>
+
+  <!-- PÁGINA 6 — SEÇÃO 6 -->
+  <article class="page" data-page="6" aria-labelledby="sec-6"><header class="page-header"><div class="page-header__brand"><img class="page-header__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho"><div class="page-header__org"><strong>SEMUSA</strong><span>Secretaria Municipal de Saúde</span></div></div><div class="page-header__doc"><strong>Manual BDSIA/SIA-SUS</strong><span>Seção 6 — Importação no BPA</span></div></header><div class="page-main"><h2 class="section-title" id="sec-6"><span class="section-title__number">6</span>Importação no BPA Magnético (passo a passo)</h2><p class="lead"><strong>Pré-condição:</strong> BPA instalado, Firebird rodando, base aberta, competência 11/2026 configurada.</p><ol class="steps steps--roomy">
+    <li><span class="step-title">Fechar BPA em todas as estações</span><p>Verificar Gerenciador de Tarefas → <code>bpamag.exe</code>.</p></li>
+    <li><span class="step-title">Abrir BPA na estação que fará a importação</span><p>Login com usuário administrador/operador com permissão de importação.</p></li>
+    <li><span class="step-title">Menu Operação → Importar Tabelas Nacionais do KIT BPA</span><p>Abre tela "Importar Tabelas Nacionais do KIT BPA".</p></li>
+    <li><span class="step-title">Selecionar pasta de extração</span><p>Clique no botão de pasta / "..." → navegue até <code>C:\BDSIA\202611a\</code> (pasta onde extraiu no passo 6 da extração).<br><strong>Importante:</strong> aponte para a pasta <strong>raiz da extração</strong>, não para subpastas.</p></li>
+    <li><span class="step-title">Clicar em "Importar"</span><p>Processo inicia: lê arquivos <code>.DBF</code>/<code>.TAB</code>/<code>.C</code>, atualiza tabelas internas do BPA.<br><strong>Pode levar vários minutos</strong> (barra de progresso / mensagens na tela).<br><strong>Não feche</strong> nem clique em "Cancelar" durante o processo.</p></li>
+    <li><span class="step-title">Aguardar conclusão</span><p>Mensagem "Importação concluída com sucesso" ou similar → Clique <strong>OK</strong>.</p></li>
+    <li><span class="step-title">Verificar versão do KIT no rodapé do BPA</span><p>Rodapé deve mostrar: <code>202611a</code> (ano/mês/letra do BDSIA importado). Se mostrar versão anterior → importação não aplicou / pasta errada / arquivos incompletos.</p></li>
+    <li><span class="step-title">Executar Consistência (obrigatório após importação)</span><p>Menu <strong>Operação → Consistência</strong> → <strong>Consistir</strong> → aguarde "Consistência Concluída" → <strong>OK</strong>.</p></li>
+    <li><span class="step-title">Teste de digitação</span><p><code>Ctrl+C</code> (BPA-C) ou <code>Ctrl+I</code> (BPA-I) → Incluir → digite procedimento conhecido → verifique se CBO, valores, CID aparecem corretamente.<br>Se der erro "Procedimento não encontrado" ou valores zerados → reimporte.</p></li>
+    <li><span class="step-title">Gerar Backup pós-importação</span><p>Menu <strong>Operação → Backup/Restauração da Base</strong> → nomear ex.: <code>bpa_pos_bdsia_202611.fbk</code> → <strong>OK</strong>.</p></li></ol>
+    <aside class="callout callout--warning" role="note" aria-label="Aviso"><span class="callout__icon" aria-hidden="true">!</span><div class="callout__body"><span class="callout__label">Aviso</span><p>A importação <strong>não apaga dados de produção</strong> (atendimentos, pacientes), apenas atualiza as tabelas de domínio (procedimentos, CID, CEP, faixas, etc.).</p></div></aside></div><footer class="page-footer"><span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span><span>Uso interno</span><span class="page-footer__page">Página 6 de 10</span></footer></article>
+
+  <!-- PÁGINA 7 — SEÇÕES 7 E 8 -->
+  <article class="page" data-page="7" aria-labelledby="sec-7"><header class="page-header"><div class="page-header__brand"><img class="page-header__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho"><div class="page-header__org"><strong>SEMUSA</strong><span>Secretaria Municipal de Saúde</span></div></div><div class="page-header__doc"><strong>Manual BDSIA/SIA-SUS</strong><span>Seções 7 e 8</span></div></header><div class="page-main"><h2 class="section-title" id="sec-7"><span class="section-title__number">7</span>Importação no SIA (Sistema de Informações Ambulatoriais)</h2><p class="lead">Conforme <strong>Manual de Instalação SIA/SUS</strong> (DATASUS, 2019/2024) e <strong>Passo a passo instalador SIA</strong> (maio/2024). O SIA processa remessas dos municípios/estados e usa as mesmas tabelas do BDSIA.</p><ol class="steps steps--roomy">
+    <li><span class="step-title">Fechar SIA</span><p>Em todas as estações.</p></li>
+    <li><span class="step-title">Executar o BDSIA no servidor/estação do SIA</span><p>Mesmo arquivo <code>BDSIA202611a.exe</code> → Extrair em pasta dedicada (ex.: <code>C:\SIA\BDSIA\202611a\</code>).</p></li>
+    <li><span class="step-title">No SIA: acessar rotina de Atualização de Tabelas / Importação do BDSIA</span><p>Caminho exato depende da versão do SIA instalada (ver manual <code>Passo_a_passo_instalador_SIA.pdf</code> ou <code>Manual-Instalacao-SIA-2019.pdf</code> no FTP DATASUS).<br>Geralmente: Menu <strong>Arquivo / Utilitários → Atualizar Tabelas</strong> → apontar para pasta de extração → <strong>Processar</strong>.</p></li>
+    <li><span class="step-title">Aguardar processamento</span><p>Pode ser mais demorado que no BPA (volume maior de dados).</p></li>
+    <li><span class="step-title">Verificar log de importação</span><p>O SIA gera relatório/log de tabelas atualizadas. Confira se há erros.</p></li>
+    <li><span class="step-title">Reprocessar competências afetadas (se orientado pela nota técnica do DATASUS)</span><p>Ex.: reprocessamento de competências 03/2026 e 04/2026 com versões específicas do SIA e BDSIA correspondentes (conforme informes DATASUS).</p></li></ol><p class="small"><strong>Referência oficial:</strong><br><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Passo_a_passo_instalador_SIA.pdf</code> (20/05/2024, 381 KB)<br><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Manual-Instalacao-SIA-2019.pdf</code> (12/12/2019, 3,5 MB)</p>
+      <h2 class="section-title" id="sec-8"><span class="section-title__number">8</span>Atualização de BDSIA (nova revisão da mesma competência)</h2><p>O DATASUS pode liberar revisões <code>b</code>, <code>c</code>, <code>d</code>... para a mesma competência (ex.: <code>BDSIA202611b.exe</code>, <code>BDSIA202611c.exe</code>).</p><ol class="steps steps--roomy"><li><span class="step-title">Baixar a nova revisão</span><p>Do portal/FTP.</p></li><li><span class="step-title">Validar SHA-256</span><p>Novo hash — conferir no portal ou calcular após download.</p></li><li><span class="step-title">Extrair em pasta NOVA</span><p>Ex.: <code>C:\BDSIA\202611b\</code> — <strong>não sobrescreva</strong> a pasta da revisão anterior até confirmar.</p></li><li><span class="step-title">Importar no BPA/SIA</span><p>Apontando para a <strong>nova pasta</strong>.</p></li><li><span class="step-title">Consistir base (BPA) / Verificar log (SIA)</span></li><li><span class="step-title">Testar digitação / processamento</span></li><li><span class="step-title">Se OK: arquivar pasta anterior. Se falhar: reimportar a anterior e acionar suporte.</span></li></ol></div><footer class="page-footer"><span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span><span>Uso interno</span><span class="page-footer__page">Página 7 de 10</span></footer></article>
+
+  <!-- PÁGINA 8 — SEÇÕES 9 E 10 -->
+  <article class="page" data-page="8" aria-labelledby="sec-9"><header class="page-header"><div class="page-header__brand"><img class="page-header__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho"><div class="page-header__org"><strong>SEMUSA</strong><span>Secretaria Municipal de Saúde</span></div></div><div class="page-header__doc"><strong>Manual BDSIA/SIA-SUS</strong><span>Seções 9 e 10</span></div></header><div class="page-main"><h2 class="section-title" id="sec-9"><span class="section-title__number">9</span>Validação pós-importação</h2><table class="table"><caption>Pontos de validação obrigatórios</caption><thead><tr><th scope="col">#</th><th scope="col">Verificação</th><th scope="col">Como testar</th><th scope="col">Critério de aceite</th></tr></thead><tbody>
+    <tr><td>1</td><td>Rodapé do BPA atualizado</td><td>Abrir BPA → rodapé</td><td>Mostra <code>202611a</code> (ou revisão importada)</td></tr>
+    <tr><td>2</td><td>Procedimentos carregados</td><td><code>Ctrl+C</code> → Incluir → digite código de procedimento da competência</td><td>Descrição, CBO, valor, financiamento aparecem</td></tr>
+    <tr><td>3</td><td>CID-10 atualizado</td><td><code>Ctrl+I</code> → aba Procedimento → campo CID → F1</td><td>Tabela CID abre com códigos vigentes</td></tr>
+    <tr><td>4</td><td>CBO atualizado</td><td>Campo CBO → F1</td><td>Lista CBOs vigentes</td></tr>
+    <tr><td>5</td><td>Municípios/UF</td><td>Cadastro paciente → CEP → preenche município</td><td>Municípios corretos (incluindo novos)</td></tr>
+    <tr><td>6</td><td>Financiamento (PAB/MAC/FAEC)</td><td>Digitação → campo financiamento</td><td>Opções corretas para procedimentos</td></tr>
+    <tr><td>7</td><td>Equipes (se importado)</td><td>Menu Operação → Importar Equipe → BPA-I → campo Equipe</td><td>Equipes do CNES listadas</td></tr>
+    <tr><td>8</td><td>Consistência sem erros</td><td>Operação → Consistência → Consistir</td><td>"Consistência Concluída"</td></tr>
+    <tr><td>9</td><td>Backup gerado</td><td>Operação → Backup → arquivo <code>.fbk</code></td><td>Arquivo criado com tamanho > 0</td></tr>
+    <tr><td>10</td><td>Exportação teste</td><td>Exportação → gerar remessa teste</td><td>Arquivo gerado sem erros de tabela</td></tr></tbody></table><p class="small"><strong>✅ Assinatura de validação:</strong> Técnico responsável ___________________ Data ____/____/_______</p>
+      <h2 class="section-title" id="sec-10"><span class="section-title__number">10</span>Como reverter (rollback)</h2><table class="table"><caption>Procedimentos de rollback por cenário</caption><thead><tr><th scope="col">Cenário</th><th scope="col">Procedimento</th></tr></thead><tbody>
+    <tr><td><strong>Importação travou / erro crítico</strong></td><td>1. Fechar BPA/SIA à força (Gerenciador de Tarefas).<br>2. Restaurar base de dados do <strong>backup pré-importação</strong> (<code>.fbk</code> via <code>gbak -c</code> ou BPA <code>Operação → Restauração</code>).<br>3. Reabrir BPA/SIA → validar.</td></tr>
+    <tr><td><strong>Tabelas incorretas / valores zerados após importação</strong></td><td>1. Restaurar base do backup pré-importação.<br>2. Reextrair BDSIA (confira pasta/arquivos).<br>3. Reimportar.<br>4. Se persistir: acionar suporte DATASUS — pode ser BDSIA com defeito (revisão posterior corrigirá).</td></tr>
+    <tr><td><strong>Importou BDSIA de competência errada</strong></td><td>1. Restaurar base do backup pré-importação.<br>2. Corrigir competência no BPA (<code>Operação → Alterar Competência</code>).<br>3. Importar BDSIA correto.</td></tr>
+    <tr><td><strong>SIA: reprocessamento necessário</strong></td><td>Seguir orientação de nota técnica DATASUS (ex.: usar versão específica do SIA + BDSIA específico para reprocessar competências passadas). <strong>Não faça por conta própria.</strong></td></tr></tbody></table>
+      <aside class="callout callout--danger" role="note" aria-label="Atenção"><span class="callout__icon" aria-hidden="true">!</span><div class="callout__body"><span class="callout__label">Atenção</span><p><strong>Rollback de base APAGA dados digitados após o backup.</strong> Só execute se houver backup válido. Registre o que será perdido.</p></div></aside>
+      <h2 class="section-title" id="sec-11"><span class="section-title__number">11</span>Solução de problemas</h2><table class="table"><caption>Tabela sintoma / causa provável / ação recomendada</caption><thead><tr><th scope="col">Sintoma</th><th scope="col">Causa provável</th><th scope="col">Ação recomendada</th></tr></thead><tbody>
+    <tr><td>BDSIA executa mas pasta de extração fica vazia</td><td>Antivírus bloqueou extração / download corrompido / não é Admin</td><td>1. Desativar AV temporário / adicionar exceção. 2. Rebaixar + conferir SHA-256. 3. Executar como Administrador.</td></tr>
+    <tr><td>"Arquivo não encontrado" / "Pasta inválida" na importação BPA</td><td>Apontou para pasta errada / extração incompleta / arquivos com atributo somente leitura</td><td>1. Verificar se pasta tem arquivos <code>.DBF</code>, <code>.TAB</code>, <code>.C</code>. 2. Remover atributo "Somente leitura" (<code>attrib -r /s /d</code>). 3. Reextrair em pasta nova.</td></tr>
+    <tr><td>Importação no BPA roda mas rodapé não atualiza (continua versão antiga)</td><td>Importou pasta errada / BDSIA de outra competência / base não foi atualizada (erro silencioso)</td><td>1. Verificar log/mensagens durante importação. 2. <code>Operação → Consistência</code>. 3. Reimportar conferindo pasta. 4. Se persistir: restaurar backup + reimportar.</td></tr>
+    <tr><td>Erro "Procedimento não encontrado" para códigos novos</td><td>BDSIA não importado / competência errada / BPA não reiniciou após importação</td><td>1. Fechar e reabrir BPA. 2. Verificar rodapé = competência do BDSIA. 3. Reimportar.</td></tr>
+    <tr><td>Valores de procedimento zerados / financiamento errado</td><td>Tabela de valores (<code>TAB_VALORES</code> / <code>TAB_FINANC</code>) não importou / BDSIA incompleto</td><td>1. Verificar se arquivos <code>VAL*.DBF</code>, <code>FIN*.DBF</code> existem na pasta extraída. 2. Reextrair + reimportar. 3. Verificar nota técnica DATASUS para a competência.</td></tr>
+    <tr><td>SIA: erro ao processar remessa após BDSIA</td><td>Competência do SIA difere do BDSIA / versão do SIA incompatível / tabelas não importadas no SIA</td><td>1. Verificar versão do SIA (rodapé) vs. nota técnica. 2. Reimportar BDSIA no SIA. 3. Reprocessar conforme orientação DATASUS.</td></tr>
+    <tr><td>"Versão mínima do SIA não atendida"</td><td>SIA desatualizado / BDSIA de competência futura / configuração de competência errada</td><td>1. Atualizar SIA (<code>SIA0610.exe</code> ou versão vigente no FTP). 2. Ajustar competência. 3. Importar BDSIA correto.</td></tr>
+    <tr><td>Lentidão extrema na importação</td><td>Disco lento (HDD) / base grande / Firebird mal configurado / índices fragmentados</td><td>1. Backup + Restore (<code>gbak -b</code> + <code>gbak -c</code>) antes de importar. 2. <code>firebird.conf</code>: <code>DefaultDbCachePages = 8192</code> (ajustar p/ RAM). 3. SSD recomendado para servidor.</td></tr></tbody></table></div><footer class="page-footer"><span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span><span>Uso interno</span><span class="page-footer__page">Página 8 de 10</span></footer></article>
+
+  <!-- PÁGINA 9 — SEÇÃO 12 -->
+  <article class="page" data-page="9" aria-labelledby="sec-12"><header class="page-header"><div class="page-header__brand"><img class="page-header__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho"><div class="page-header__org"><strong>SEMUSA</strong><span>Secretaria Municipal de Saúde</span></div></div><div class="page-header__doc"><strong>Manual BDSIA/SIA-SUS</strong><span>Seção 12 — Checklist final</span></div></header><div class="page-main"><h2 class="section-title" id="sec-12"><span class="section-title__number">12</span>Checklist final</h2>
+      <h3 class="subsection-title" id="sec-12-1">12.1 Extração</h3><ul class="checklist" aria-label="Checklist extração"><li><span class="check-box" aria-hidden="true"></span><span><code>BDSIA202611a.exe</code> baixado do portal/FTP oficial</span></li><li><span class="check-box" aria-hidden="true"></span><span>SHA-256 conferido: <code class="mono">32A7ABF953B18E9CC26817E65C2F8C4D7D8CE9CAA0A112141CE252ACD5B3FAB2</code></span></li><li><span class="check-box" aria-hidden="true"></span><span>Extraído como Administrador em pasta dedicada (ex.: <code>C:\BDSIA\202611a\</code>)</span></li><li><span class="check-box" aria-hidden="true"></span><span>Pasta contém dezenas de arquivos <code>.DBF</code>, <code>.TAB</code>, <code>.C</code>, etc.</span></li></ul>
+      <h3 class="subsection-title" id="sec-12-2">12.2 Importação no BPA</h3><ul class="checklist" aria-label="Checklist importação BPA"><li><span class="check-box" aria-hidden="true"></span><span>Backup da base <strong>antes</strong> (<code>.fbk</code> + cópia pasta)</span></li><li><span class="check-box" aria-hidden="true"></span><span>BPA fechado em todas as estações</span></li><li><span class="check-box" aria-hidden="true"></span><span>Competência 11/2026 configurada no BPA</span></li><li><span class="check-box" aria-hidden="true"></span><span>Menu Operação → Importar Tabelas Nacionais → pasta de extração → Importar</span></li><li><span class="check-box" aria-hidden="true"></span><span>Aguardou conclusão sem cancelar</span></li><li><span class="check-box" aria-hidden="true"></span><span>Rodapé atualizado para <code>202611a</code></span></li><li><span class="check-box" aria-hidden="true"></span><span>Consistência executada (Operação → Consistência)</span></li><li><span class="check-box" aria-hidden="true"></span><span>Teste de digitação BPA-C e BPA-I OK</span></li><li><span class="check-box" aria-hidden="true"></span><span>Backup <strong>após</strong> importação gerado</span></li></ul>
+      <h3 class="subsection-title" id="sec-12-3">12.3 Importação no SIA (se aplicável)</h3><ul class="checklist" aria-label="Checklist importação SIA"><li><span class="check-box" aria-hidden="true"></span><span>SIA fechado</span></li><li><span class="check-box" aria-hidden="true"></span><span>BDSIA extraído no servidor/estação do SIA</span></li><li><span class="check-box" aria-hidden="true"></span><span>Rotina de atualização de tabelas do SIA executada apontando para pasta</span></li><li><span class="check-box" aria-hidden="true"></span><span>Log de importação verificado (sem erros críticos)</span></li><li><span class="check-box" aria-hidden="true"></span><span>Reprocessamento de competências (se orientado por nota técnica)</span></li></ul>
+      <h3 class="subsection-title" id="sec-12-4">12.4 Documentação</h3><ul class="checklist" aria-label="Checklist documentação"><li><span class="check-box" aria-hidden="true"></span><span>Data, hash, revisão, responsável registrados em planilha de controle</span></li><li><span class="check-box" aria-hidden="true"></span><span>Pasta de extração arquivada (manter até encerramento da competência no SIA)</span></li></ul>
+      <aside class="callout callout--info" role="note" aria-label="Nota sobre o checklist"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><span class="callout__label">Nota</span><p>O checklist pode ser impresso e assinado. Em caso de item não aplicável, registre a justificativa no campo de observações.</p></div></aside></div><footer class="page-footer"><span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span><span>Uso interno</span><span class="page-footer__page">Página 9 de 10</span></footer></article>
+
+  <!-- PÁGINA 10 — SEÇÃO 13 -->
+  <article class="page" data-page="10" aria-labelledby="sec-13"><header class="page-header"><div class="page-header__brand"><img class="page-header__logo" src="../logo_prefeitura.png" alt="Logo da Prefeitura de Porto Velho"><div class="page-header__org"><strong>SEMUSA</strong><span>Secretaria Municipal de Saúde</span></div></div><div class="page-header__doc"><strong>Manual BDSIA/SIA-SUS</strong><span>Seção 13 — Suporte</span></div></header><div class="page-main"><h2 class="section-title" id="sec-13"><span class="section-title__number">13</span>Suporte</h2><table class="table"><caption>Canais de suporte</caption><thead><tr><th scope="col">Canal</th><th scope="col">Detalhes</th></tr></thead><tbody>
+    <tr><td><strong>Portal do SIA (oficial)</strong></td><td><a href="https://sia.datasus.gov.br" target="_blank" rel="noopener">sia.datasus.gov.br</a> → Versões → SIA → BDSIA / Documentos</td></tr>
+    <tr><td><strong>FTP DATASUS (arquivos oficiais)</strong></td><td><code>ftp://arpoador.datasus.gov.br/siasus/sia/</code> — lista histórica completa de BDSIA</td></tr>
+    <tr><td><strong>Manual Instalação SIA 2019 (PDF)</strong></td><td><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Manual-Instalacao-SIA-2019.pdf</code></td></tr>
+    <tr><td><strong>Passo a passo Instalador SIA (PDF, 2024)</strong></td><td><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Passo_a_passo_instalador_SIA.pdf</code></td></tr>
+    <tr><td><strong>Manual Operacional SIA v2 (PDF)</strong></td><td><code>ftp://arpoador.datasus.gov.br/siasus/Documentos/sia/Manual_Operacional_SIA_v2.pdf</code></td></tr>
+    <tr><td><strong>Wiki DATASUS / Portal SIA</strong></td><td><a href="https://wiki.saude.gov.br/sia/index.php/Portal_do_SIA" target="_blank" rel="noopener">wiki.saude.gov.br/sia/index.php/Portal_do_SIA</a></td></tr>
+    <tr><td><strong>Suporte SEMUSA (interno)</strong></td><td>Ramal / e-mail / sistema de chamados — <strong>registre número do chamado</strong></td></tr>
+    <tr><td><strong>Notas técnicas / Informes DATASUS</strong></td><td>Acompanhar <code>cnes2.datasus.gov.br</code> e comunicados no Portal SIA para reprocessamentos/versões mínimas</td></tr></tbody></table>
+      <aside class="callout callout--tip" role="note" aria-label="Dica"><span class="callout__icon" aria-hidden="true">✓</span><div class="callout__body"><span class="callout__label">Dica</span><p><strong>Antes de abrir chamado:</strong> tenha — competência, revisão do BDSIA (a/b/c...), hash do arquivo, versão do BPA/SIA, versão do Firebird, print do erro, log de importação, backup disponível (sim/não).</p></div></aside>
+      <h3 class="subsection-title" id="sec-13-1">13.1 Histórico de versões deste manual</h3><table class="table"><caption>Controle de versões do documento</caption><thead><tr><th scope="col">Versão</th><th scope="col">Data</th><th scope="col">Autor</th><th scope="col">Alteração</th></tr></thead><tbody>
+        <tr><td>1.0</td><td>08/12/2026</td><td>SEMUSA — Suporte BPA</td><td>Criação inicial baseada em fontes oficiais DATASUS (Portal SIA, FTP, manuais PDF, wiki).</td></tr>
+        <tr><td>—</td><td>—</td><td>[Preencher]</td><td>[Preencher na próxima revisão]</td></tr></tbody></table></div><footer class="page-footer"><span class="page-footer__code">MAN-BDSIA202611a-001 • v1.0</span><span>Uso interno</span><span class="page-footer__page">Página 10 de 10</span></footer></article>
+</body></html>
