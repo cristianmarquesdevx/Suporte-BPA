@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BPAMAG0500 – BPA | SEMUSA</title>
+  <title>BPAMAG0501 – BPA | SEMUSA</title>
   <style>
     * {
       margin: 0;
@@ -22,7 +22,7 @@
     }
 
     .card {
-      max-width: 880px;
+      max-width: 960px;
       width: 100%;
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(12px);
@@ -203,6 +203,8 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      flex: 1;
+      min-width: 240px;
     }
 
     .icone-arquivo {
@@ -213,12 +215,14 @@
     .info-arquivo .detalhes {
       display: flex;
       flex-direction: column;
+      gap: 4px;
     }
 
     .info-arquivo .nome-arquivo {
       font-weight: 700;
       font-size: 1.1rem;
       color: #0a1e32;
+      overflow-wrap: anywhere;
     }
 
     .info-arquivo .tamanho {
@@ -226,23 +230,38 @@
       color: #3d5a73;
     }
 
-    .btn-download {
-      background: #0066b3;
-      color: #fff;
+    .acoes-download {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-download,
+    .btn-manual {
       border: none;
-      padding: 12px 32px;
+      padding: 12px 24px;
       border-radius: 60px;
+      font-family: inherit;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.95rem;
+      min-height: 48px;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 8px;
       cursor: pointer;
       transition: all 0.25s ease;
       text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0, 102, 179, 0.30);
       letter-spacing: 0.2px;
       white-space: nowrap;
+    }
+
+    .btn-download {
+      background: #0066b3;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 102, 179, 0.30);
     }
 
     .btn-download:hover {
@@ -253,6 +272,31 @@
 
     .btn-download:active {
       transform: scale(0.97);
+    }
+
+    .btn-manual {
+      background: #fff;
+      color: #005b9f;
+      border: 1px solid #b8d5eb;
+    }
+
+    .btn-manual:hover:not(:disabled) {
+      background: #e8f0fd;
+      border-color: #0066b3;
+    }
+
+    .btn-manual:disabled {
+      background: #edf2f7;
+      color: #62788c;
+      border-color: #d8e1e8;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .btn-download:focus-visible,
+    .btn-manual:focus-visible {
+      outline: 3px solid rgba(0, 102, 179, 0.35);
+      outline-offset: 3px;
     }
 
     .footer {
@@ -309,8 +353,14 @@
       }
       .info-arquivo {
         justify-content: center;
+        min-width: 0;
       }
-      .btn-download {
+      .acoes-download {
+        width: 100%;
+        flex-direction: column;
+      }
+      .btn-download,
+      .btn-manual {
         justify-content: center;
         width: 100%;
       }
@@ -339,17 +389,18 @@
     </div>
 
     <h1 class="titulo">
-      BPAMAG0500 <span>– BPA</span>
+      BPAMAG0501 <span>– BPA</span>
     </h1>
     <div class="subtitulo">
       Boletim de Produção Ambulatorial – Arquivos de suporte
     </div>
 
     <p class="descricao">
-      Disponibilizamos os executáveis necessários para o sistema
-      <strong>BPA (Boletim de Produção Ambulatorial)</strong>,
-      utilizado para registro e gerenciamento de atendimentos, procedimentos
-      e produção ambulatorial em unidades de saúde.
+      Disponibilizamos os executáveis atualizados para o sistema
+      <strong>BPA (Boletim de Produção Ambulatorial)</strong> e o instalador do
+      <strong>Firebird para Windows 10</strong>, utilizado como banco de dados
+      do sistema. Consulte o manual de instruções correspondente antes de
+      realizar a instalação.
       <br />
       <span style="background: #e8f0fd; padding: 2px 12px; border-radius: 20px; display: inline-block; margin-top: 8px;">
         📌 Suporte técnico: <strong>SEMUSA</strong>
@@ -368,32 +419,61 @@
     <!-- LISTA DE DOWNLOADS -->
     <div class="download-list">
 
-      <!-- Arquivo 1: BPAMAG0500.exe -->
+      <!-- Arquivo 1: BPAMAG0501.exe -->
       <div class="download-item">
         <div class="info-arquivo">
           <span class="icone-arquivo">⚙️</span>
           <div class="detalhes">
-            <span class="nome-arquivo">BPAMAG0500.exe</span>
-            <span class="tamanho">~ 52 MB • Instalador principal</span>
+            <span class="nome-arquivo">BPAMAG0501.exe</span>
+            <span class="tamanho">~ 7,8 MB • Instalador principal atualizado</span>
           </div>
         </div>
-        <a href="BPAMAG0500.exe" class="btn-download" download>
-          ⬇️ Baixar
-        </a>
+        <div class="acoes-download">
+          <a href="BPAMAG0501.exe" class="btn-download" download>
+            ⬇️ Baixar
+          </a>
+          <button type="button" class="btn-manual" disabled title="Manual de instruções em preparação">
+            📘 Manual em breve
+          </button>
+        </div>
       </div>
 
-      <!-- Arquivo 2: BDSIA202607a.exe (corrigido) -->
+      <!-- Arquivo 2: BDSIA202611a.exe -->
       <div class="download-item">
         <div class="info-arquivo">
           <span class="icone-arquivo">📊</span>
           <div class="detalhes">
             <span class="nome-arquivo">BDSIA202611a.exe</span>
-            <span class="tamanho">~ 38 MB • Módulo SIA/SUS</span>
+            <span class="tamanho">~ 10,2 MB • Módulo SIA/SUS</span>
           </div>
         </div>
-        <a href="BDSIA202607a.exe" class="btn-download" download>
-          ⬇️ Baixar
-        </a>
+        <div class="acoes-download">
+          <a href="BDSIA202611a.exe" class="btn-download" download>
+            ⬇️ Baixar
+          </a>
+          <button type="button" class="btn-manual" disabled title="Manual de instruções em preparação">
+            📘 Manual em breve
+          </button>
+        </div>
+      </div>
+
+      <!-- Arquivo 3: setup_fire_windows_10.exe -->
+      <div class="download-item">
+        <div class="info-arquivo">
+          <span class="icone-arquivo">🔥</span>
+          <div class="detalhes">
+            <span class="nome-arquivo">setup_fire_windows_10.exe</span>
+            <span class="tamanho">~ 2,9 MB • Instalador do Firebird para Windows 10</span>
+          </div>
+        </div>
+        <div class="acoes-download">
+          <a href="setup_fire_windows_10.exe" class="btn-download" download>
+            ⬇️ Baixar
+          </a>
+          <button type="button" class="btn-manual" disabled title="Manual de instruções em preparação">
+            📘 Manual em breve
+          </button>
+        </div>
       </div>
 
     </div>
@@ -401,7 +481,7 @@
     <!-- Rodapé com e-mail atualizado -->
     <div class="footer">
       <span>
-        <span class="codigo-ref">BPAMAG0500</span> – versão 2.4.1
+        <span class="codigo-ref">BPAMAG0501</span> – arquivos atualizados em 08/12/2026
       </span>
       <span class="credito">
         Desenvolvido por <strong>Cristian Marques</strong>
